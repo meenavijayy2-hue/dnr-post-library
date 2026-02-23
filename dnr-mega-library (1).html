@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D&R Mega Post Library — UAE & KSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#090F1A;--navy2:#111B2B;--navy3:#182236;--gold:#C8A84B;--gold2:#E2C97E;--cream:#EDE8DF;--muted:#6B7A94;--muted2:#8A9BB5;--white:#FFFFFF;--green:#27AE60;--border:rgba(200,168,75,.15);--border2:rgba(255,255,255,.07);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Syne',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(200,168,75,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 100%,rgba(200,168,75,.04) 0%,transparent 60%);pointer-events:none;}
+
+header{background:rgba(9,15,26,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.logo{display:flex;align-items:center;gap:.9rem;}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--navy);}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--white);}
+.logo-name span{color:var(--gold);}
+.hright{display:flex;align-items:center;gap:.8rem;}
+.offline-badge{background:rgba(39,174,96,.12);border:1px solid rgba(39,174,96,.25);color:#5DE89A;padding:.32rem .85rem;border-radius:20px;font-size:.72rem;font-weight:700;}
+.count-badge{background:rgba(200,168,75,.12);border:1px solid var(--border);color:var(--gold2);padding:.32rem .85rem;border-radius:20px;font-size:.72rem;font-weight:700;}
+
+.stats-bar{display:flex;gap:1.5rem;padding:.8rem 2.5rem;background:var(--navy2);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.stat{font-size:.78rem;color:var(--muted2);}
+.stat strong{color:var(--gold);}
+
+.filter-bar{padding:.9rem 2.5rem;background:var(--navy2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;position:sticky;top:65px;z-index:150;}
+.filter-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-right:.2rem;flex-shrink:0;}
+.fbtn{background:rgba(255,255,255,.04);border:1.5px solid var(--border2);border-radius:20px;padding:.26rem .72rem;font-size:.71rem;color:var(--muted2);cursor:pointer;transition:all .2s;font-family:'Syne',sans-serif;white-space:nowrap;}
+.fbtn:hover{border-color:var(--gold);color:var(--cream);}
+.fbtn.on{background:rgba(200,168,75,.12);border-color:var(--gold);color:var(--gold2);}
+.fdivider{width:1px;height:16px;background:var(--border);margin:0 .2rem;flex-shrink:0;}
+
+.search-wrap{margin-left:auto;}
+.search-input{background:rgba(255,255,255,.05);border:1.5px solid var(--border2);border-radius:20px;padding:.28rem .9rem;color:var(--cream);font-family:'Syne',sans-serif;font-size:.74rem;outline:none;width:200px;transition:border-color .2s;}
+.search-input::placeholder{color:var(--muted);}
+.search-input:focus{border-color:var(--gold);}
+
+main{padding:2rem 2.5rem;}
+.section-group{margin-bottom:2.8rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.section-title span{color:var(--gold);}
+.sbadge{font-size:.64rem;background:rgba(200,168,75,.1);border:1px solid var(--border);color:var(--gold);padding:.16rem .52rem;border-radius:20px;font-family:'Syne',sans-serif;font-weight:600;}
+.cbadge{font-size:.64rem;background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--muted2);padding:.16rem .52rem;border-radius:20px;font-family:'Syne',sans-serif;}
+
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:1300px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:700px){.cards-grid{grid-template-columns:1fr;}}
+
+.post-card{background:var(--navy3);border:1px solid var(--border);border-radius:13px;padding:1.2rem;display:flex;flex-direction:column;gap:.75rem;animation:fadeUp .35s ease forwards;opacity:0;transform:translateY(10px);}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;}
+.ptag{display:flex;align-items:center;gap:.32rem;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:.22rem .6rem;border-radius:20px;}
+.ptag-li{background:rgba(0,119,181,.18);color:#5BB5FF;}
+.ptag-ig{background:rgba(225,48,108,.18);color:#FF80B3;}
+.ptag-tw{background:rgba(29,161,242,.15);color:#75CCFF;}
+.ptag-fb{background:rgba(24,119,242,.15);color:#80BAFF;}
+
+.meta{display:flex;gap:.28rem;flex-wrap:wrap;}
+.mtag{font-size:.6rem;background:rgba(255,255,255,.05);color:var(--muted2);padding:.12rem .45rem;border-radius:10px;}
+
+.card-body{font-size:.81rem;line-height:1.74;color:var(--cream);white-space:pre-wrap;flex:1;max-height:190px;overflow:hidden;position:relative;}
+.card-body::after{content:'';position:absolute;bottom:0;left:0;right:0;height:36px;background:linear-gradient(transparent,var(--navy3));pointer-events:none;}
+.card-body.expanded{max-height:2000px;}
+.card-body.expanded::after{display:none;}
+
+.char-row{display:flex;align-items:center;justify-content:space-between;}
+.ccount{font-size:.65rem;color:var(--muted);}
+.ccount.over{color:#E74C3C;}
+
+.card-footer{display:flex;gap:.38rem;}
+.act-btn{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:.4rem;color:var(--muted);font-family:'Syne',sans-serif;font-size:.69rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.22rem;}
+.act-btn:hover{background:rgba(200,168,75,.1);border-color:var(--gold);color:var(--gold);}
+.act-btn.copied{background:rgba(39,174,96,.1);border-color:var(--green);color:var(--green);}
+
+.no-results{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:.85rem;opacity:.5;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(200,168,75,.2);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-box">D&amp;R</div>
+    <div class="logo-name">Duncan <span>&</span> Ross <span style="font-size:.7rem;color:var(--muted);font-weight:400;margin-left:.4rem">Mega Post Library</span></div>
+  </div>
+  <div class="hright">
+    <div class="count-badge">⚡ 200 Posts</div>
+    <div class="offline-badge">✅ 100% Offline</div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><strong>200</strong> ready-to-post templates</div>
+  <div class="stat"><strong>4</strong> platforms</div>
+  <div class="stat"><strong>5</strong> content types</div>
+  <div class="stat"><strong>5</strong> industries</div>
+  <div class="stat"><strong>2</strong> countries (UAE + KSA)</div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Platform:</span>
+  <button class="fbtn on" data-f="p" data-v="all" onclick="filt(this)">All</button>
+  <button class="fbtn" data-f="p" data-v="li" onclick="filt(this)">💼 LinkedIn</button>
+  <button class="fbtn" data-f="p" data-v="ig" onclick="filt(this)">📸 Instagram</button>
+  <button class="fbtn" data-f="p" data-v="tw" onclick="filt(this)">🐦 Twitter/X</button>
+  <button class="fbtn" data-f="p" data-v="fb" onclick="filt(this)">👥 Facebook</button>
+  <div class="fdivider"></div>
+  <span class="filter-label">Country:</span>
+  <button class="fbtn on" data-f="c" data-v="all" onclick="filt(this)">All</button>
+  <button class="fbtn" data-f="c" data-v="uae" onclick="filt(this)">🇦🇪 UAE</button>
+  <button class="fbtn" data-f="c" data-v="ksa" onclick="filt(this)">🇸🇦 KSA</button>
+  <div class="fdivider"></div>
+  <span class="filter-label">Type:</span>
+  <button class="fbtn on" data-f="t" data-v="all" onclick="filt(this)">All</button>
+  <button class="fbtn" data-f="t" data-v="job" onclick="filt(this)">💼 Job</button>
+  <button class="fbtn" data-f="t" data-v="salary" onclick="filt(this)">💰 Salary</button>
+  <button class="fbtn" data-f="t" data-v="insight" onclick="filt(this)">💡 Insight</button>
+  <button class="fbtn" data-f="t" data-v="tip" onclick="filt(this)">🎯 Tip</button>
+  <button class="fbtn" data-f="t" data-v="poll" onclick="filt(this)">📊 Poll</button>
+  <div class="fdivider"></div>
+  <span class="filter-label">Industry:</span>
+  <button class="fbtn on" data-f="i" data-v="all" onclick="filt(this)">All</button>
+  <button class="fbtn" data-f="i" data-v="tech" onclick="filt(this)">💻 Tech</button>
+  <button class="fbtn" data-f="i" data-v="telecom" onclick="filt(this)">📡 Telecom</button>
+  <button class="fbtn" data-f="i" data-v="defence" onclick="filt(this)">🛡️ Defence</button>
+  <button class="fbtn" data-f="i" data-v="manufacturing" onclick="filt(this)">🏭 Manufacturing</button>
+  <button class="fbtn" data-f="i" data-v="railway" onclick="filt(this)">🚆 Railway</button>
+  <button class="fbtn" data-f="i" data-v="oilgas" onclick="filt(this)">⛽ Oil & Gas</button>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" placeholder="🔍 Search posts..." oninput="search(this.value)">
+  </div>
+</div>
+
+<main id="main"></main>
+
+<script>
+const PC={
+  li:{name:"LinkedIn",icon:"💼",cls:"ptag-li",max:3000},
+  ig:{name:"Instagram",icon:"📸",cls:"ptag-ig",max:2200},
+  tw:{name:"Twitter/X",icon:"🐦",cls:"ptag-tw",max:280},
+  fb:{name:"Facebook",icon:"👥",cls:"ptag-fb",max:null},
+};
+
+const TYPE_LABELS={job:"Job Posting",salary:"Salary Guide",insight:"Industry Insight",tip:"Career Tips",poll:"Poll / Engagement"};
+const TYPE_ICONS={job:"💼",salary:"💰",insight:"💡",tip:"🎯",poll:"📊"};
+const IND_LABELS={tech:"Technology / DevOps",telecom:"Telecom / 5G",defence:"Defence & Security",manufacturing:"Manufacturing",railway:"Railway",oilgas:"Oil & Gas"};
+const IND_ICONS={tech:"💻",telecom:"📡",defence:"🛡️",manufacturing:"🏭",railway:"🚆",oilgas:"⛽"};
+const COUNTRY_LABELS={uae:"UAE (Dubai)",ksa:"Saudi Arabia"};
+const COUNTRY_FLAGS={uae:"🇦🇪",ksa:"🇸🇦"};
+
+let activeF={p:"all",c:"all",t:"all",i:"all"};
+let searchQ="";
+
+// ================================================================
+// ALL POSTS DATA
+// Format: {s:type, i:industry, c:country, p:platform, text:"..."}
+// ================================================================
+const POSTS=[
+
+// ================================================================
+// TELECOM / 5G — UAE
+// ================================================================
+{s:"job",i:"telecom",c:"uae",p:"li",text:`📡 Now Hiring: Senior 5G Network Engineer | Dubai, UAE 🇦🇪
+
+Duncan & Ross is partnering with a leading telecommunications company in Dubai to find an exceptional 5G Network Engineer to join their growing team.
+
+🌐 The Role:
+• Lead 5G RAN and Core network deployment across the UAE
+• Design, configure and optimise 5G NSA/SA architecture
+• Collaborate with vendors (Ericsson, Nokia, Huawei) on rollout
+• Troubleshoot complex network issues and drive resolution
+• Mentor junior engineers and contribute to technical roadmaps
+
+📋 Requirements:
+→ 6+ years telecom network engineering experience
+→ Strong hands-on 5G RAN / Core knowledge
+→ Experience with NSA to SA migration preferred
+→ Degree in Telecoms, Electronics or related field
+→ UAE experience or strong GCC knowledge a plus
+
+💰 Package: 28,000 – 36,000 AED/month (tax-free) + visa + benefits
+
+The UAE's 5G rollout is one of the fastest in the world. This is your chance to be at the forefront of it.
+
+📩 Send your CV: careers@duncanross.com
+📱 WhatsApp us for a confidential chat
+
+#TelecomJobs #5G #UAEJobs #HiringNow #NetworkEngineering #DuncanRoss #GCCJobs`},
+
+{s:"job",i:"telecom",c:"uae",p:"ig",text:`📡 WE'RE HIRING — DUBAI 🇦🇪
+
+Senior 5G Network Engineer!
+
+💼 Top telecom company in Dubai
+💰 28,000 – 36,000 AED/month TAX FREE
+✅ 5G RAN | Core | NSA/SA architecture
+🌍 Visa + relocation support included
+🚀 Be part of UAE's world-leading 5G rollout!
+
+This is your moment to work on cutting-edge telecom infrastructure. 📡
+
+📩 careers@duncanross.com
+💬 DM us now!
+
+#5GJobs #TelecomJobs #UAEJobs #Dubai #HiringNow #DuncanRoss #NetworkEngineer #GCCJobs #WorkInUAE #CareerGrowth #TechJobs`},
+
+{s:"job",i:"telecom",c:"uae",p:"tw",text:`📡 HIRING: Senior 5G Network Engineer | Dubai 🇦🇪
+
+💰 28–36k AED/month tax-free
+✅ 5G RAN + Core experience needed
+📩 careers@duncanross.com
+
+#5GJobs #TelecomJobs #UAEJobs #HiringNow`},
+
+{s:"job",i:"telecom",c:"uae",p:"fb",text:`📡 Job Opportunity: Senior 5G Network Engineer — Dubai, UAE
+
+Duncan & Ross is recruiting a Senior 5G Network Engineer for one of the UAE's leading telecommunications companies.
+
+The UAE has one of the highest 5G penetration rates in the world — and the engineers building that infrastructure are in serious demand.
+
+✅ What's on offer:
+• 28,000 – 36,000 AED/month tax-free
+• Full visa and relocation support
+• Work with cutting-edge 5G NSA/SA technology
+• Collaborate with global vendors (Ericsson, Nokia)
+• Clear career progression pathway
+
+Who we're looking for:
+• 6+ years telecom/network engineering experience
+• Strong 5G RAN and Core knowledge
+• NSA to SA migration experience preferred
+
+Interested or know someone perfect for this role?
+📩 careers@duncanross.com or message us directly.
+
+Tag a telecom engineer who should see this! 👇
+
+#TelecomJobs #5G #UAEJobs #DuncanRoss #HiringNow`},
+
+{s:"salary",i:"telecom",c:"uae",p:"li",text:`📡 2025 Telecom Salary Guide — UAE 🇦🇪
+
+The UAE's 5G era has created a surge in demand for telecom professionals — and salaries have followed. Here's what the market looks like right now.
+
+📊 MONTHLY SALARIES (AED, TAX-FREE):
+
+5G & RAN:
+→ 5G RAN Engineer (Mid): 20,000 – 28,000
+→ Senior 5G Network Engineer: 28,000 – 36,000
+→ Network Architect (5G): 35,000 – 48,000
+
+Core & Transport:
+→ Core Network Engineer: 22,000 – 32,000
+→ Transmission Engineer: 18,000 – 26,000
+→ IP/MPLS Network Specialist: 24,000 – 34,000
+
+Management:
+→ Network Operations Manager: 32,000 – 45,000
+→ Telecom Project Director: 40,000 – 58,000
+
+OSS/BSS:
+→ OSS Engineer: 18,000 – 26,000
+→ BSS Architect: 28,000 – 40,000
+
+📈 Key Trends:
+→ 5G SA migration driving 20-25% premium for Core specialists
+→ Open RAN knowledge increasingly valued
+→ Cloud-native telecom skills commanding top of range
+
+Are you benchmarked correctly? DM us for a confidential chat.
+📩 careers@duncanross.com
+
+#TelecomSalary #5G #UAEJobs #SalaryGuide #DuncanRoss #GCCJobs`},
+
+{s:"salary",i:"telecom",c:"uae",p:"ig",text:`📡 TELECOM SALARIES IN UAE 2025 🇦🇪
+
+Are you earning what you deserve? 👇
+
+💰 What engineers make (TAX FREE!):
+
+📶 Network Architect: 35–48k AED/month
+🔧 Senior 5G Engineer: 28–36k AED/month
+🌐 Core Network Eng: 22–32k AED/month
+📊 Telecom PM: 40–58k AED/month
+💻 OSS/BSS Architect: 28–40k AED/month
+
+5G skills = TOP salaries right now! 🚀
+
+💬 DM us for a FREE salary check!
+📩 careers@duncanross.com
+
+#TelecomSalary #5GJobs #UAEJobs #SalaryGuide #DuncanRoss #NetworkEngineer #GCCJobs #WorkInUAE #CareerMove`},
+
+{s:"salary",i:"telecom",c:"uae",p:"tw",text:`📡 UAE Telecom Salaries 2025 (tax-free 🇦🇪):
+
+Network Architect: 35–48k AED/mo
+Senior 5G Eng: 28–36k AED/mo
+Core Network: 22–32k AED/mo
+
+5G skills paying a premium 📈
+
+#TelecomSalary #UAEJobs #5GJobs`},
+
+{s:"salary",i:"telecom",c:"uae",p:"fb",text:`📡 Telecom Salary Guide — UAE 2025
+
+The UAE's 5G infrastructure rollout has created exceptional demand for qualified telecom professionals — and the salaries reflect that.
+
+Based on our placements at Duncan & Ross, here's what the market is paying:
+
+📊 Monthly Base Salaries (AED, Tax-Free):
+• 5G RAN Engineer (Senior): 28,000 – 36,000
+• Network Architect: 35,000 – 48,000
+• Core Network Engineer: 22,000 – 32,000
+• Telecom Project Director: 40,000 – 58,000
+• OSS/BSS Architect: 28,000 – 40,000
+
+Add housing allowance, health insurance, and annual flights — your total package is typically 25-30% higher.
+
+If you're a telecom professional wondering whether a UAE move makes financial sense — it almost certainly does.
+
+Drop a question in the comments or send us a message for a free, confidential salary benchmarking conversation! 👇
+
+#TelecomSalary #5G #UAEJobs #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"telecom",c:"uae",p:"li",text:`📡 UAE Telecom in 2025: The 5G Opportunity Nobody Is Talking About Enough
+
+Most people know the UAE has excellent 5G coverage. But the depth of what's being built — and the careers being created — is extraordinary.
+
+At Duncan & Ross, we're placing more telecom professionals in the UAE than at any previous point in our history. Here's why:
+
+🔑 What's Driving Demand:
+
+1. 5G SA (Standalone) Migration
+Both Etisalat (e&) and du are aggressively migrating from 5G NSA to SA architecture. This requires specialist Core and RAN engineers who can manage the transition.
+
+2. Smart City Infrastructure
+Dubai and Abu Dhabi's smart city programmes depend entirely on robust 5G backhaul. Massive ongoing investment.
+
+3. Open RAN Trials
+UAE operators are early movers on Open RAN — creating demand for specialists in this emerging technology.
+
+4. Fibre Densification
+5G small cell deployment requires enormous fibre backhaul investment. Civil and fibre engineers are in high demand alongside radio specialists.
+
+💡 What This Means for You:
+If you have 5G Core, RAN, or Open RAN experience — the UAE market is actively seeking your profile right now. Packages are strong and the work is genuinely world-class.
+
+Thinking about making a move? Let's talk.
+📩 careers@duncanross.com
+
+#Telecom #5G #UAE #OpenRAN #NetworkEngineering #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"telecom",c:"uae",p:"ig",text:`📡 UAE 5G: WHY TELECOM ENGINEERS SHOULD PAY ATTENTION 🇦🇪
+
+Here's what's happening RIGHT NOW 👇
+
+📶 5G SA migration underway (e& + du)
+🏙️ Smart city projects driving demand
+📡 Open RAN trials — early mover advantage
+🔌 Fibre densification creating 100s of roles
+💰 Salaries up 20%+ for 5G specialists
+
+UAE is one of the world's most advanced telecom markets. 🌍
+
+Are you in telecom? NOW is your time. 🚀
+
+💬 DM us for active roles!
+📩 careers@duncanross.com
+
+#Telecom #5G #UAE #OpenRAN #GCCJobs #DuncanRoss #NetworkEngineer #TechJobs #SmartCity #CareerMove`},
+
+{s:"insight",i:"telecom",c:"uae",p:"tw",text:`📡 UAE telecom insight 2025:
+
+5G SA migration + Open RAN trials + Smart city build = massive demand for specialists.
+
+Telecom engineers — the UAE wants you. 🇦🇪
+
+#Telecom #5G #UAEJobs #GCCJobs`},
+
+{s:"insight",i:"telecom",c:"uae",p:"fb",text:`📡 UAE Telecom Market Update — 2025
+
+The UAE is one of the world's most advanced telecommunications markets — and right now, the talent demand is exceptional.
+
+At Duncan & Ross, here's what we're seeing:
+
+📶 5G SA Migration: Both e& (Etisalat) and du are deep into Standalone 5G migration. This is creating urgent demand for Core and RAN specialists with SA architecture experience.
+
+🏙️ Smart City Infrastructure: Dubai and Abu Dhabi's ambitious smart city programmes require massive 5G backhaul — a sustained source of network engineering roles.
+
+📡 Open RAN: UAE operators are among the earliest movers on Open RAN technology globally, creating niche but well-paid roles for specialists.
+
+💰 What This Means: Telecom professionals with 5G Core, RAN, or Open RAN experience are being offered some of the most competitive packages we've seen in years.
+
+If you're working in telecom and considering the UAE — now is genuinely a great time to explore.
+
+Any questions about the UAE telecom market? Drop them below! 👇
+
+#UAE #Telecom #5G #GCCJobs #DuncanRoss #NetworkEngineering`},
+
+{s:"tip",i:"telecom",c:"uae",p:"li",text:`📡 5 Career Tips for Telecom Professionals Moving to the UAE
+
+The UAE is one of the best destinations in the world for telecom engineers — but success here requires more than just technical skills.
+
+Here's what the best candidates we place consistently do:
+
+1️⃣ Get Ahead of the 5G SA Curve
+NSA experience is common. SA architecture knowledge is where the premium lies. If you haven't studied 5G Standalone Core — start today.
+
+2️⃣ Know Your Vendor Stack
+UAE operators primarily work with Ericsson, Nokia, and Huawei. If you have deep experience with one, know how to position that knowledge clearly in interviews.
+
+3️⃣ Earn Your Certifications
+CCNP, CCIE, or vendor-specific 5G certifications make a significant difference to both getting shortlisted and negotiating your package.
+
+4️⃣ Understand the Operator Landscape
+Two main operators: e& (formerly Etisalat) and du. Research both deeply before interviews. Know their 5G roadmap, their recent announcements, and their competitive position.
+
+5️⃣ Position Yourself as a Problem Solver — Not Just a Technician
+UAE telecom employers value engineers who can communicate complex technical issues to business stakeholders. Demonstrate this in your CV and interviews.
+
+Which of these resonates most with you? 👇
+
+📩 careers@duncanross.com
+#TelecomCareers #5G #UAE #CareerAdvice #DuncanRoss #GCCJobs`},
+
+{s:"tip",i:"telecom",c:"uae",p:"ig",text:`📡 TELECOM CAREER TIPS FOR UAE 🇦🇪
+
+Want to land your dream 5G role in Dubai? 👇
+
+✅ Master 5G SA architecture (not just NSA)
+✅ Know your vendor stack — Ericsson/Nokia/Huawei
+✅ Get certified — CCNP / CCIE / vendor 5G certs
+✅ Research e& and du before every interview
+✅ Communicate business value — not just tech
+
+Dubai's telecom scene is world-class. Be ready for it! 💪
+
+💬 DM us for CV tips and active roles!
+📩 careers@duncanross.com
+
+#TelecomCareers #5G #UAEJobs #CareerTips #DuncanRoss #NetworkEngineer #GCCJobs #WorkInUAE #CareerAdvice #Dubai`},
+
+{s:"tip",i:"telecom",c:"uae",p:"tw",text:`📡 UAE telecom interview tip:
+
+Know the difference between 5G NSA and SA inside out.
+
+That single knowledge gap is costing candidates jobs right now. 🎯
+
+#TelecomCareers #5G #UAEJobs #CareerAdvice`},
+
+{s:"tip",i:"telecom",c:"uae",p:"fb",text:`📡 Career Tips: Telecom Professionals Moving to UAE
+
+The UAE telecom market offers some of the best opportunities for network engineers in the world right now. But getting hired in a competitive market requires preparation.
+
+Here's our honest advice from years of placing telecom professionals in the UAE:
+
+🔑 Top 5 Tips from Duncan & Ross:
+
+1. 5G SA knowledge is the differentiator — Most candidates have NSA experience. SA architecture knowledge puts you in a much stronger position.
+
+2. Know your vendors — UAE operators use Ericsson, Nokia, and Huawei. Deep knowledge of any one is valuable; experience across multiple is even better.
+
+3. Certifications matter — CCNP, CCIE, or vendor 5G certifications improve shortlisting rates significantly.
+
+4. Research the operators — Know e& and du's strategy, recent 5G announcements, and competitive differences before any interview.
+
+5. Speak business language — UAE employers want engineers who can translate technical complexity into business impact.
+
+Have a telecom career question? Drop it in the comments — our consultants will reply! 👇
+
+#TelecomCareers #5G #UAE #CareerAdvice #DuncanRoss`},
+
+{s:"poll",i:"telecom",c:"uae",p:"li",text:`📊 Quick Question for UAE Telecom Professionals:
+
+What's the biggest skills gap you see in the GCC telecom market right now?
+
+🔵 5G Core / SA Architecture
+🟢 Open RAN knowledge
+🟡 Cloud-native network functions
+🔴 Cybersecurity for telecoms
+
+Vote and share your perspective below — we read every comment and our consultants often reply directly.
+
+At Duncan & Ross, we're placing telecom engineers across the UAE every week. The skills gap is real, and it's creating some genuinely exceptional opportunities for the right professionals.
+
+What are you seeing in your role? 👇
+
+#Telecom #5G #UAE #PollAlert #DuncanRoss #GCCJobs #NetworkEngineering`},
+
+{s:"poll",i:"telecom",c:"uae",p:"ig",text:`📊 TELECOM PROS — WE WANT TO HEAR FROM YOU! 🇦🇪
+
+What matters most to you in a UAE telecom role?
+
+🔵 Cutting-edge 5G projects
+🟢 High tax-free salary
+🟡 Company reputation
+🔴 Work-life balance
+
+Drop your answer in the comments! 👇
+
+And if you're looking for your next role in UAE telecom — DM us. We have live opportunities right now. 💬
+
+📩 careers@duncanross.com
+
+#TelecomPoll #5G #UAEJobs #DuncanRoss #Poll #GCCJobs #NetworkEngineer #TechJobs #Dubai`},
+
+{s:"poll",i:"telecom",c:"uae",p:"tw",text:`📊 Telecom pros: Would you move to UAE for a 5G role?
+
+🔵 Already there!
+🟢 Yes — considering it
+🟡 Maybe — depends on package
+🔴 Happy where I am
+
+Comment your vote! 👇
+
+#Telecom #5G #UAEJobs #Poll`},
+
+{s:"poll",i:"telecom",c:"uae",p:"fb",text:`📊 We'd love your opinion — Telecom Professionals!
+
+If you were offered a Senior 5G Engineer role in Dubai tomorrow with a 30,000 AED/month tax-free package, what would be your biggest concern?
+
+A) Relocating with family to the UAE
+B) Not knowing anyone in Dubai
+C) Cultural adjustment
+D) Nothing — I'd be on the next flight! ✈️
+
+Drop your answer in the comments below! 👇
+
+Our team at Duncan & Ross places telecom engineers in the UAE regularly. If option D sounds like you, send us your CV — we'd love to have a chat.
+
+📩 careers@duncanross.com
+
+#TelecomPoll #UAEJobs #5G #DuncanRoss #Dubai`},
+
+// ================================================================
+// DEFENCE & SECURITY — UAE
+// ================================================================
+{s:"job",i:"defence",c:"uae",p:"li",text:`🛡️ Exclusive Opportunity: Systems Engineer — Defence | Abu Dhabi, UAE 🇦🇪
+
+Duncan & Ross is exclusively recruiting a Systems Engineer for a leading defence and national security organisation in Abu Dhabi.
+
+This is a rare opportunity to work on some of the most technically challenging and strategically important projects in the region.
+
+🎯 The Role:
+• Systems integration for complex defence platforms
+• Requirements analysis and system architecture definition
+• Interface management across multi-contractor programmes
+• Testing, verification and validation activities
+• Working within structured programme management frameworks (MIL-STD, DEF STAN)
+
+📋 Requirements:
+→ Degree in Systems Engineering, Electronics or related field
+→ 7+ years in defence systems engineering
+→ Familiarity with MIL-STD-499 or equivalent
+→ Security clearance eligibility essential
+→ Experience in the GCC region advantageous
+
+💰 Package: 40,000 – 55,000 AED/month (tax-free) + housing + flights
+
+Abu Dhabi's defence sector is investing at scale. The work here is genuinely world-class.
+
+Interested? All enquiries handled with strict confidentiality.
+📩 careers@duncanross.com
+
+#DefenceJobs #SystemsEngineering #AbuDhabi #UAEJobs #DuncanRoss #GCCJobs #SecurityClearance`},
+
+{s:"job",i:"defence",c:"uae",p:"ig",text:`🛡️ DEFENCE SYSTEMS ENGINEER WANTED
+📍 Abu Dhabi, UAE 🇦🇪
+
+Exclusive opportunity with a leading defence organisation!
+
+💰 40,000 – 55,000 AED/month (TAX FREE)
+🏆 Cutting-edge defence platforms
+🔐 Security clearance required
+🌍 Full relocation package
+🏙️ Abu Dhabi — world-class city
+
+7+ years defence systems experience needed.
+
+All enquiries strictly confidential. 🔒
+
+📩 careers@duncanross.com
+💬 DM us directly
+
+#DefenceJobs #SystemsEngineer #AbuDhabi #UAEJobs #HiringNow #DuncanRoss #GCCJobs #DefenceEngineering`},
+
+{s:"job",i:"defence",c:"uae",p:"tw",text:`🛡️ HIRING: Defence Systems Engineer | Abu Dhabi 🇦🇪
+
+💰 40–55k AED/month tax-free
+🔐 Security clearance required
+📩 careers@duncanross.com
+
+All enquiries confidential.
+
+#DefenceJobs #UAEJobs #SystemsEngineering`},
+
+{s:"job",i:"defence",c:"uae",p:"fb",text:`🛡️ Defence Opportunity: Systems Engineer — Abu Dhabi, UAE
+
+Duncan & Ross is handling an exclusive search for an experienced Systems Engineer to join a prestigious defence organisation in Abu Dhabi.
+
+This is a role for a highly experienced professional who wants to work on genuinely significant programmes in one of the most strategically important regions in the world.
+
+What's on offer:
+✅ 40,000 – 55,000 AED/month (completely tax-free)
+✅ Full housing, transport and healthcare package
+✅ Annual flights home for you and your family
+✅ Structured career development pathway
+✅ World-class facilities in Abu Dhabi
+
+Who we're looking for:
+• 7+ years in defence systems engineering
+• Degree in Systems, Electronics or related engineering field
+• Security clearance eligibility (essential)
+• MIL-STD or DEF STAN programme experience
+
+All enquiries are handled with complete confidentiality.
+
+Interested? Please send your CV to careers@duncanross.com or message us directly.
+
+#DefenceJobs #AbuDhabi #UAE #SystemsEngineering #DuncanRoss`},
+
+{s:"salary",i:"defence",c:"uae",p:"li",text:`🛡️ Defence Sector Salary Guide — UAE 2025
+
+The UAE's defence and security sector is one of the highest-paying in the GCC — and one of the most discreet. Here's what qualified professionals are actually earning.
+
+📊 MONTHLY SALARIES (AED, TAX-FREE):
+
+Engineering:
+→ Systems Engineer (Mid): 28,000 – 40,000
+→ Senior Systems Engineer: 40,000 – 55,000
+→ Chief Engineer / Technical Director: 55,000 – 80,000
+
+Programme & Project Management:
+→ Programme Manager: 45,000 – 65,000
+→ Project Engineer: 30,000 – 45,000
+
+Specialist Technical:
+→ Electronic Warfare Specialist: 42,000 – 58,000
+→ C4ISR Systems Engineer: 38,000 – 52,000
+→ Cybersecurity (Defence): 35,000 – 55,000
+
+Logistics & Support:
+→ ILS Manager: 28,000 – 40,000
+→ Technical Author: 20,000 – 30,000
+
+📈 The Reality:
+UAE defence packages often include housing, flights, education allowance, and end-of-service gratuity — adding 25-35% on top of base.
+
+Security clearance = significantly higher offers. Always.
+
+📩 careers@duncanross.com
+#DefenceSalary #UAEJobs #DefenceJobs #SalaryGuide #DuncanRoss #GCCJobs`},
+
+{s:"salary",i:"defence",c:"uae",p:"ig",text:`🛡️ DEFENCE SALARIES IN UAE 2025 🇦🇪
+
+The sector nobody talks about — but should! 👇
+
+💰 What you could earn (ALL TAX FREE):
+
+⚙️ Chief Engineer: 55–80k AED/month
+🔐 EW Specialist: 42–58k AED/month
+📡 C4ISR Engineer: 38–52k AED/month
+🛡️ Cyber (Defence): 35–55k AED/month
+📋 Programme Manager: 45–65k AED/month
+
+PLUS housing + flights + education! ✈️
+
+Defence professionals — UAE is calling. 🇦🇪
+
+📩 careers@duncanross.com
+💬 DM for confidential chat
+
+#DefenceSalary #UAEJobs #DefenceEngineering #GCCJobs #DuncanRoss #SalaryGuide #AbuDhabi`},
+
+{s:"salary",i:"defence",c:"uae",p:"tw",text:`🛡️ UAE Defence Salaries 2025 (tax-free 🇦🇪):
+
+Senior Systems Eng: 40–55k AED/mo
+EW Specialist: 42–58k AED/mo
+Programme Manager: 45–65k AED/mo
+
+Security clearance = top of range 🔐
+
+#DefenceSalary #UAEJobs #DefenceJobs`},
+
+{s:"salary",i:"defence",c:"uae",p:"fb",text:`🛡️ UAE Defence Salary Guide 2025
+
+The UAE's defence and security sector is one of the most lucrative destinations for qualified defence professionals — and one of the least talked about.
+
+At Duncan & Ross, we've been placing defence professionals in the UAE for years. Here's what the market actually pays:
+
+📊 Monthly Salaries (AED, Tax-Free):
+• Senior Systems Engineer: 40,000 – 55,000
+• Electronic Warfare Specialist: 42,000 – 58,000
+• C4ISR Systems Engineer: 38,000 – 52,000
+• Programme Manager: 45,000 – 65,000
+• Chief Engineer: 55,000 – 80,000
+• Defence Cybersecurity: 35,000 – 55,000
+
+All packages typically include housing allowance, annual flights, healthcare, and education allowance — making total compensation substantially higher.
+
+Security clearance holders consistently achieve the top of these ranges.
+
+Interested in UAE defence opportunities? All enquiries are handled with complete confidentiality.
+
+Send us a message or email careers@duncanross.com 👇
+
+#DefenceSalary #UAE #DefenceJobs #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"defence",c:"uae",p:"li",text:`🛡️ UAE Defence Sector: What's Driving Record Demand for Talent in 2025
+
+The UAE's defence and security sector has quietly become one of the most significant employers of international technical talent in the GCC.
+
+At Duncan & Ross, we're seeing demand levels we haven't encountered before. Here's why.
+
+🔍 Key Market Drivers:
+
+1. IDEX & NAVDEX Aftermath
+Every two years, IDEX in Abu Dhabi signals UAE defence priorities. The contracts signed at the 2025 edition are now entering execution — driving immediate hiring.
+
+2. Indigenous Defence Capability (EDGE Group)
+The UAE's EDGE Group — 25 entities building national defence capability — is aggressively hiring engineers, programme managers, and technical specialists.
+
+3. C4ISR Investment
+Command, Control, Communications, Computers, Intelligence, Surveillance and Reconnaissance remains a top priority. Specialist engineers are in extremely short supply.
+
+4. Cyber & Electronic Warfare
+As digital threats grow, so does UAE investment in defensive cyber and EW capabilities.
+
+5. Offset Obligations
+International defence contractors operating in the UAE must fulfil offset requirements — creating additional employment for technical professionals.
+
+💡 For Professionals:
+Security clearance holders from UK, US, or Australia are particularly sought after. Packages are excellent.
+
+For confidential enquiries: careers@duncanross.com
+
+#UAE #DefenceSector #DefenceJobs #C4ISR #EDGE #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"defence",c:"uae",p:"ig",text:`🛡️ UAE DEFENCE SECTOR IS GROWING FAST 🇦🇪
+
+Here's what's happening in 2025 👇
+
+🔫 IDEX 2025 contracts now in execution
+🏭 EDGE Group aggressively hiring
+📡 C4ISR investment surging
+🔐 Cyber + EW roles at record demand
+🌍 Offset obligations creating new positions
+
+UK/US/AUS clearance holders especially wanted! 🎯
+
+💰 Tax-free packages. World-class projects. Abu Dhabi lifestyle.
+
+Interested? All enquiries are 100% confidential. 🔒
+📩 careers@duncanross.com
+
+#DefenceJobs #UAE #AbuDhabi #C4ISR #DefenceEngineering #GCCJobs #DuncanRoss #SecurityClearance`},
+
+{s:"insight",i:"defence",c:"uae",p:"tw",text:`🛡️ UAE defence market 2025:
+
+IDEX contracts in execution. EDGE Group hiring. C4ISR demand surging.
+
+Clearance holders — Abu Dhabi is calling. 🇦🇪
+
+#DefenceJobs #UAE #C4ISR #GCCJobs`},
+
+{s:"insight",i:"defence",c:"uae",p:"fb",text:`🛡️ UAE Defence Sector Update — 2025
+
+The UAE's defence industry is undergoing a significant transformation — and for qualified professionals, the opportunities are exceptional.
+
+What's driving demand right now:
+
+🔫 IDEX 2025 Contracts: The UAE's biennial defence exhibition generated significant contracts now entering execution phase — creating immediate hiring requirements.
+
+🏭 EDGE Group Expansion: The UAE's national defence conglomerate is growing rapidly and actively hiring engineers, programme managers, and technical specialists at all levels.
+
+📡 C4ISR Investment: Command and control systems remain a top priority — with a significant shortage of qualified specialists.
+
+🔐 Cyber & EW: As digital security becomes central to UAE defence strategy, cyber and electronic warfare professionals are in high demand.
+
+For professionals with security clearance from UK, US, Australia, or EU countries — Abu Dhabi's defence sector is offering some of the strongest packages we've seen.
+
+All enquiries handled with complete discretion.
+
+Message us or email careers@duncanross.com 👇
+
+#UAE #DefenceSector #DefenceJobs #GCCJobs #DuncanRoss`},
+
+{s:"tip",i:"defence",c:"uae",p:"li",text:`🛡️ 5 Things Defence Professionals Must Know Before Taking a UAE Role
+
+The UAE defence sector offers outstanding careers — but it has its own specific considerations. Here's what we tell every candidate.
+
+1️⃣ Security Clearance Is a Major Differentiator
+Active UK DV/SC, US SECRET/TS, or Australian NV1/NV2 clearance significantly widens your options and strengthens your negotiating position. Maintain yours.
+
+2️⃣ Understand the EDGE Group Ecosystem
+The UAE's EDGE Group comprises 25+ entities across platforms, electronic warfare, cyber, and more. Research which entity best matches your background before applying.
+
+3️⃣ Offset Matters
+International contractors fulfilling UAE offset obligations often have different (sometimes better) packages than direct UAE entity hires. Know which type of employer you're engaging with.
+
+4️⃣ Cultural Adaptation Is Fast-Rewarded
+Defence environments in the UAE are international and professional — but showing genuine respect for UAE culture and values accelerates your progression significantly.
+
+5️⃣ Discretion Is Non-Negotiable
+UAE defence employers expect — and test for — absolute professionalism around sensitive information. Your digital footprint matters. Keep LinkedIn general when working in defence.
+
+Which of these is most relevant to your situation? Drop a comment below.
+
+📩 careers@duncanross.com (all enquiries confidential)
+
+#DefenceCareers #UAE #CareerAdvice #DuncanRoss #GCCJobs`},
+
+{s:"tip",i:"defence",c:"uae",p:"ig",text:`🛡️ DEFENCE CAREER TIPS FOR UAE 🇦🇪
+
+Heading into Abu Dhabi's defence sector? Read this first 👇
+
+🔐 Maintain your security clearance — it's gold
+🏭 Research EDGE Group entities before applying
+📋 Understand offset vs direct hire packages
+🌍 Cultural respect = fast career progression
+🔒 Keep your digital profile discreet
+
+UAE defence = world-class work + exceptional packages 💪
+
+All enquiries handled 100% confidentially.
+
+📩 careers@duncanross.com
+💬 DM us
+
+#DefenceCareers #UAE #AbuDhabi #CareerTips #DuncanRoss #GCCJobs #DefenceEngineering`},
+
+{s:"tip",i:"defence",c:"uae",p:"tw",text:`🛡️ UAE defence career tip:
+
+Maintain your security clearance.
+
+Active clearance = top of salary range + most options open.
+
+Don't let it lapse. 🔐
+
+#DefenceCareers #UAE #CareerAdvice #SecurityClearance`},
+
+{s:"tip",i:"defence",c:"uae",p:"fb",text:`🛡️ Career Advice: Defence Professionals Moving to UAE
+
+Abu Dhabi's defence sector is one of the most rewarding destinations for experienced defence engineers and programme managers — but going in prepared makes all the difference.
+
+Here's our honest advice from years of placing defence professionals in the UAE:
+
+🔑 Top 5 Tips:
+
+1. Your security clearance is your strongest asset — Active UK, US, or Australian clearance opens significantly more doors and commands higher packages. Keep it current.
+
+2. Know the EDGE ecosystem — The UAE's EDGE Group has 25+ entities. Understanding which entity matches your skills shows genuine preparation and differentiates you immediately.
+
+3. Understand your contract type — Offset obligation hires, direct entity employment, and secondments all have different structures. Know what you're signing.
+
+4. Cultural preparation pays dividends — UAE defence environments are professional and international, but cultural awareness accelerates your progress significantly.
+
+5. Discretion matters — UAE defence employers expect total professionalism. Be thoughtful about what you share publicly about your work.
+
+Questions about UAE defence careers? All enquiries completely confidential.
+
+Message us or email careers@duncanross.com 👇
+
+#DefenceCareers #UAE #CareerAdvice #DuncanRoss`},
+
+{s:"poll",i:"defence",c:"uae",p:"li",text:`🛡️ A Question for Defence Professionals:
+
+What's your biggest hesitation about taking a role in the UAE defence sector?
+
+🔵 Uncertainty about security clearance portability
+🟢 Concerns about cultural adjustment
+🟡 Family relocation complexity
+🔴 No hesitation — I'd go tomorrow
+
+Drop your vote and any thoughts below. At Duncan & Ross, we handle UAE defence placements regularly and genuinely know the answers to most of these concerns.
+
+What would you most want to know before making the move? 👇
+
+📩 careers@duncanross.com (all enquiries confidential)
+
+#DefencePoll #UAE #DefenceJobs #DuncanRoss #GCCJobs`},
+
+{s:"poll",i:"defence",c:"uae",p:"ig",text:`🛡️ DEFENCE PROS — YOUR OPINION MATTERS! 🇦🇪
+
+Would you consider a UAE defence role?
+
+🔵 YES — security clearance is ready!
+🟢 MAYBE — need more info
+🟡 UNSURE — family considerations
+🔴 Already in UAE! 🌟
+
+Drop your answer below 👇
+
+DM us for confidential advice on UAE defence opportunities!
+
+📩 careers@duncanross.com
+
+#DefencePoll #UAE #DefenceJobs #DuncanRoss #GCCJobs #AbuDhabi #Poll #SecurityClearance`},
+
+{s:"poll",i:"defence",c:"uae",p:"tw",text:`🛡️ Defence pros: What's your #1 concern about a UAE role?
+
+🔵 Clearance portability
+🟢 Family relocation
+🟡 Cultural adjustment
+🔴 No concerns — ready to go!
+
+Comment below 👇
+
+#DefencePoll #UAE #DefenceJobs`},
+
+{s:"poll",i:"defence",c:"uae",p:"fb",text:`🛡️ Question for Defence Professionals!
+
+If you were offered a senior defence engineering role in Abu Dhabi with a 45,000 AED/month tax-free package, what would hold you back?
+
+A) Security clearance — not sure if it transfers
+B) Moving the family to the Middle East
+C) Concerns about the culture and lifestyle
+D) Absolutely nothing — where do I sign?! ✍️
+
+Drop your honest answer below — and tag a defence colleague who should be thinking about the UAE! 👇
+
+Duncan & Ross handles UAE defence placements regularly. All enquiries are completely confidential.
+
+📩 careers@duncanross.com
+
+#DefencePoll #UAE #DefenceJobs #DuncanRoss`},
+
+// ================================================================
+// MANUFACTURING — KSA
+// ================================================================
+{s:"job",i:"manufacturing",c:"ksa",p:"li",text:`🏭 Now Hiring: Manufacturing Operations Manager | Riyadh, Saudi Arabia 🇸🇦
+
+Duncan & Ross is partnering with a rapidly expanding industrial manufacturer in Saudi Arabia to find an experienced Operations Manager ready to lead at scale.
+
+Saudi Arabia's Vision 2030 industrial diversification programme is creating genuinely career-defining opportunities — and this role sits at the heart of it.
+
+🎯 The Role:
+• Lead end-to-end manufacturing operations for a large-scale facility
+• Drive lean manufacturing and continuous improvement culture
+• Manage production planning, quality, and supply chain functions
+• Develop and mentor a large multi-national team
+• Report directly to the Plant Director and Board
+
+📋 Requirements:
+→ Degree in Engineering or Manufacturing Management
+→ 10+ years manufacturing operations experience
+→ Lean / Six Sigma Green Belt or Black Belt preferred
+→ Experience managing large, diverse teams
+→ GCC or emerging market experience advantageous
+
+💰 Package: 35,000 – 50,000 SAR/month + housing + flights + education
+
+Saudi Arabia is building its industrial base at extraordinary speed. The leaders who shape it now will define their careers.
+
+📩 careers@duncanross.com
+📱 WhatsApp for a confidential conversation
+
+#ManufacturingJobs #SaudiArabia #Vision2030 #OperationsManager #GCCJobs #DuncanRoss #IndustrialJobs`},
+
+{s:"job",i:"manufacturing",c:"ksa",p:"ig",text:`🏭 HIRING: Manufacturing Operations Manager 🇸🇦
+📍 Riyadh, Saudi Arabia
+
+Saudi Vision 2030 is building world-class manufacturing — and we need the leaders to run it! 💪
+
+💰 35,000 – 50,000 SAR/month (TAX FREE)
+🏆 Large-scale industrial facility
+✅ Lean / Six Sigma experience needed
+🌍 Housing + flights + education package
+📈 Career-defining role
+
+10+ years manufacturing ops experience needed.
+
+📩 careers@duncanross.com
+💬 DM us!
+
+#ManufacturingJobs #SaudiArabia #Vision2030 #GCCJobs #HiringNow #DuncanRoss #OperationsManager #IndustrialJobs`},
+
+{s:"job",i:"manufacturing",c:"ksa",p:"tw",text:`🏭 HIRING: Manufacturing Operations Manager | Riyadh 🇸🇦
+
+💰 35–50k SAR/month tax-free
+✅ Lean/Six Sigma + large team leadership
+📩 careers@duncanross.com
+
+#ManufacturingJobs #Vision2030 #GCCJobs`},
+
+{s:"job",i:"manufacturing",c:"ksa",p:"fb",text:`🏭 Job Opportunity: Manufacturing Operations Manager — Saudi Arabia
+
+Duncan & Ross is recruiting an experienced Manufacturing Operations Manager for a large industrial company in Saudi Arabia.
+
+Vision 2030 is transforming Saudi Arabia's industrial landscape — and this role is a genuine opportunity to be part of that transformation at a leadership level.
+
+What's on offer:
+✅ 35,000 – 50,000 SAR/month (tax-free)
+✅ Full housing, transport and healthcare
+✅ Education allowance for children
+✅ Annual flights home for the family
+✅ Real progression to Plant Director level
+
+Who we're looking for:
+• 10+ years in manufacturing operations
+• Lean or Six Sigma certification preferred
+• Proven large-team leadership experience
+• Engineering degree preferred
+
+Saudi Arabia's manufacturing sector is growing at pace. Leaders who move now will shape its future.
+
+Interested? CV to careers@duncanross.com or message us here.
+
+Tag someone who'd be perfect! 👇
+
+#ManufacturingJobs #SaudiArabia #Vision2030 #DuncanRoss`},
+
+{s:"salary",i:"manufacturing",c:"ksa",p:"li",text:`🏭 Manufacturing Salary Guide — Saudi Arabia 2025 🇸🇦
+
+Vision 2030 has fundamentally shifted the economics of Saudi manufacturing. Here's what the market is paying right now.
+
+📊 MONTHLY SALARIES (SAR, TAX-FREE):
+
+Operations Leadership:
+→ Production Supervisor: 15,000 – 22,000
+→ Operations Manager: 35,000 – 50,000
+→ Plant / Factory Director: 55,000 – 80,000
+
+Engineering:
+→ Process Engineer: 22,000 – 32,000
+→ Manufacturing Engineer: 20,000 – 30,000
+→ Quality Manager: 28,000 – 40,000
+
+Supply Chain:
+→ Supply Chain Manager: 30,000 – 44,000
+→ Procurement Manager: 28,000 – 40,000
+
+Maintenance:
+→ Maintenance Engineer: 18,000 – 28,000
+→ Reliability Engineer: 25,000 – 36,000
+
+📈 Key Trends:
+→ Lean / Six Sigma skills commanding 15-20% premium
+→ FMCG and pharmaceutical manufacturing seeing highest growth
+→ Saudisation pressures making expat operations experts more valuable temporarily
+→ End-of-service benefits can add significantly to long-term value
+
+📩 careers@duncanross.com
+#ManufacturingSalary #SaudiArabia #Vision2030 #IndustrialJobs #GCCJobs #DuncanRoss`},
+
+{s:"salary",i:"manufacturing",c:"ksa",p:"ig",text:`🏭 MANUFACTURING SALARIES IN SAUDI ARABIA 2025 🇸🇦
+
+Vision 2030 = record investment in industry = record salaries! 📈
+
+💰 What leaders are earning (TAX FREE):
+
+🏭 Plant Director: 55–80k SAR/month
+⚙️ Operations Manager: 35–50k SAR/month
+📊 Quality Manager: 28–40k SAR/month
+🔧 Process Engineer: 22–32k SAR/month
+📦 Supply Chain Manager: 30–44k SAR/month
+
+Lean/Six Sigma certified? Add 15-20% 🎯
+
+💬 DM us for a FREE salary check!
+📩 careers@duncanross.com
+
+#ManufacturingSalary #SaudiArabia #Vision2030 #GCCJobs #DuncanRoss #IndustrialJobs #CareerMove`},
+
+{s:"salary",i:"manufacturing",c:"ksa",p:"tw",text:`🏭 Saudi Manufacturing Salaries 2025 (tax-free 🇸🇦):
+
+Plant Director: 55–80k SAR/mo
+Ops Manager: 35–50k SAR/mo
+Process Engineer: 22–32k SAR/mo
+
+Lean/Six Sigma = 15-20% premium 📊
+
+#ManufacturingSalary #Vision2030 #GCCJobs`},
+
+{s:"salary",i:"manufacturing",c:"ksa",p:"fb",text:`🏭 Saudi Arabia Manufacturing Salary Guide 2025
+
+Saudi Arabia's Vision 2030 industrial diversification programme has dramatically increased demand for experienced manufacturing professionals — and salaries have followed.
+
+Our 2025 benchmark based on real Duncan & Ross placements:
+
+📊 Monthly Salaries (SAR, Tax-Free):
+• Plant / Factory Director: 55,000 – 80,000
+• Operations Manager: 35,000 – 50,000
+• Quality Manager: 28,000 – 40,000
+• Supply Chain Manager: 30,000 – 44,000
+• Process Engineer: 22,000 – 32,000
+• Maintenance Engineer: 18,000 – 28,000
+
+Add housing allowance, education, flights, and end-of-service benefits — the total package is substantially higher.
+
+Lean or Six Sigma certified professionals consistently achieve the top of these ranges.
+
+Are you in manufacturing and considering Saudi Arabia? Drop a question below or message us directly. 👇
+
+#ManufacturingSalary #SaudiArabia #Vision2030 #DuncanRoss`},
+
+{s:"insight",i:"manufacturing",c:"ksa",p:"li",text:`🏭 Saudi Arabia's Manufacturing Revolution: The Opportunity Most Professionals Are Missing
+
+Saudi Arabia isn't just an oil economy anymore — and nowhere is that transformation more visible than in manufacturing.
+
+Vision 2030's industrial diversification agenda is creating one of the fastest-growing manufacturing sectors in the world. Here's what's actually happening:
+
+📊 By the Numbers:
+→ Manufacturing's share of Saudi GDP targeted to grow from 10% to 20% by 2030
+→ NEOM's industrial zones represent $500B+ in planned investment
+→ Special Economic Zones offering incentives to attract global manufacturers
+→ Military Industries Corporation driving local defence manufacturing
+
+🏭 Fastest-Growing Sectors:
+• Pharmaceuticals & Healthcare manufacturing
+• Food & Beverage processing
+• Industrial equipment & machinery
+• Defence components & systems
+• Electric vehicle supply chain
+
+👷 Most In-Demand Roles:
+→ Operations and Plant Directors with international experience
+→ Lean / Six Sigma practitioners
+→ Supply chain and procurement leaders
+→ Quality systems specialists (ISO, GMP, AS9100)
+
+💡 The Window:
+Saudi Arabia needs experienced international leaders to transfer knowledge while building local capability. This creates a specific — and time-limited — window of exceptional opportunity.
+
+Are you positioned to take advantage of it?
+📩 careers@duncanross.com
+
+#SaudiManufacturing #Vision2030 #IndustrialJobs #GCCJobs #DuncanRoss`},
+
+{s:"insight",i:"manufacturing",c:"ksa",p:"ig",text:`🏭 SAUDI ARABIA'S MANUFACTURING BOOM 🇸🇦
+
+Most people don't know this yet — but they will soon 👇
+
+📈 Manufacturing growing from 10% → 20% of GDP
+🏗️ NEOM industrial zones = $500B+ investment
+💊 Pharma, F&B, Defence manufacturing booming
+⚡ EV supply chain being built from scratch
+🌍 International leaders urgently needed
+
+This is a TIME-LIMITED window of opportunity. 🎯
+
+Are you ready to be part of Saudi's industrial revolution? 💪
+
+💬 DM us for active roles!
+📩 careers@duncanross.com
+
+#SaudiManufacturing #Vision2030 #GCCJobs #DuncanRoss #IndustrialJobs #ManufacturingJobs #NEOM`},
+
+{s:"insight",i:"manufacturing",c:"ksa",p:"tw",text:`🏭 Saudi manufacturing 2025:
+
+Target: double manufacturing's GDP share by 2030.
+
+NEOM industrial zones. Pharma. Defence. EV supply chain. All growing fast. 🇸🇦
+
+#SaudiManufacturing #Vision2030 #GCCJobs`},
+
+{s:"insight",i:"manufacturing",c:"ksa",p:"fb",text:`🏭 Saudi Arabia Manufacturing Market Update — 2025
+
+When most people think of Saudi Arabia, they think of oil. But Vision 2030 is rapidly changing that — and manufacturing is one of the biggest stories in the Kingdom right now.
+
+What we're seeing at Duncan & Ross:
+
+📈 GDP Target: Saudi Arabia aims to double manufacturing's contribution to GDP by 2030 — from around 10% to 20%. That means enormous investment and enormous hiring.
+
+🏗️ NEOM Industrial Zones: The NEOM mega-project includes dedicated industrial and manufacturing zones that are just beginning to take shape — with hiring ramping up significantly.
+
+💊 Sector Growth: Pharmaceuticals, Food & Beverage, Defence components, and Electric Vehicle supply chain are the fastest-growing manufacturing segments right now.
+
+👷 Talent Gap: Saudi Arabia needs experienced international manufacturing leaders to build, lead, and transfer knowledge. This creates a specific window of exceptional opportunity.
+
+For operations managers, plant directors, process engineers, and supply chain professionals with international experience — Saudi Arabia is worth serious consideration right now.
+
+Curious about what's available? Message us or email careers@duncanross.com 👇
+
+#SaudiManufacturing #Vision2030 #GCCJobs #DuncanRoss`},
+
+{s:"tip",i:"manufacturing",c:"ksa",p:"li",text:`🏭 6 Career Tips for Manufacturing Professionals Moving to Saudi Arabia
+
+Saudi Arabia's industrial sector is growing fast. Here's how to set yourself up for success.
+
+1️⃣ Align With Vision 2030 Priorities
+Saudi employers want to hear that you understand their national agenda. Read up on Vision 2030's industrial targets and reference them naturally in interviews.
+
+2️⃣ Lean and Six Sigma Are Non-Negotiable at Senior Level
+Senior manufacturing roles almost universally require demonstrable lean experience. If you have a Green Belt, great. Black Belt is even better. Make it prominent on your CV.
+
+3️⃣ Knowledge Transfer Is Your Value Proposition
+Saudi Arabia's manufacturing growth depends on international expertise being transferred to local talent. Position yourself explicitly as a knowledge transfer leader — not just a technician.
+
+4️⃣ Understand the Saudisation Context
+Saudi Arabia's national workforce development programme affects team structures. Understanding how to build high-performing mixed teams is a genuine differentiator.
+
+5️⃣ Negotiate the Full Package
+Base salary + housing + education + flights + end-of-service gratuity. Each element is negotiable. Never anchor to base salary alone.
+
+6️⃣ Start Learning Basic Arabic Phrases
+Not required — but making a genuine effort with even basic Arabic phrases generates extraordinary goodwill with Saudi colleagues. The effort matters more than fluency.
+
+Questions? Drop a comment below 👇
+
+📩 careers@duncanross.com
+#ManufacturingCareers #SaudiArabia #Vision2030 #CareerAdvice #DuncanRoss`},
+
+{s:"tip",i:"manufacturing",c:"ksa",p:"ig",text:`🏭 MANUFACTURING PROS HEADING TO SAUDI? 🇸🇦
+
+Read these tips first! 👇
+
+✅ Learn Vision 2030 industrial targets cold
+✅ Lean/Six Sigma Black Belt = top packages
+✅ Position yourself as a knowledge transfer leader
+✅ Understand Saudisation team dynamics
+✅ Negotiate EVERY part of the package
+✅ Learn basic Arabic — the effort is noticed 🤝
+
+Saudi Arabia's manufacturing revolution needs YOU. 💪
+
+💬 DM us for coaching + active roles!
+📩 careers@duncanross.com
+
+#ManufacturingTips #SaudiArabia #Vision2030 #CareerAdvice #DuncanRoss #GCCJobs #ManufacturingJobs`},
+
+{s:"tip",i:"manufacturing",c:"ksa",p:"tw",text:`🏭 Saudi manufacturing interview tip:
+
+Know Vision 2030's industrial targets before you walk in.
+
+Every Saudi employer expects you to understand their national agenda. 📋 🇸🇦
+
+#ManufacturingCareers #SaudiArabia #Vision2030`},
+
+{s:"tip",i:"manufacturing",c:"ksa",p:"fb",text:`🏭 Career Tips: Manufacturing Professionals Moving to Saudi Arabia
+
+Saudi Arabia's manufacturing sector is one of the most exciting destinations for experienced operations professionals right now — but preparation is everything.
+
+Here's our honest advice from the Duncan & Ross team:
+
+🔑 6 Tips for Manufacturing Success in KSA:
+
+1. Understand Vision 2030's industrial agenda — Every Saudi manufacturing employer expects you to know the national context. Research it thoroughly.
+
+2. Lean and Six Sigma at senior level — Black Belt or strong Green Belt experience is expected at management level. Make it prominent on your CV.
+
+3. Knowledge transfer is your brand — Saudi Arabia needs international professionals who actively develop local talent. Demonstrate this mindset explicitly.
+
+4. Navigate Saudisation thoughtfully — Building effective mixed teams in a Saudisation context is a genuine differentiator for experienced leaders.
+
+5. Negotiate the complete package — Housing, education, flights, and end-of-service benefits are all negotiable. Don't leave money on the table.
+
+6. Basic Arabic goes a long way — Even a few words shows genuine respect. Saudi colleagues notice and appreciate the effort enormously.
+
+Have a question about Saudi Arabia manufacturing careers? Ask below and we'll answer! 👇
+
+#ManufacturingCareers #SaudiArabia #Vision2030 #DuncanRoss`},
+
+{s:"poll",i:"manufacturing",c:"ksa",p:"li",text:`🏭 Question for Manufacturing Professionals:
+
+Saudi Arabia's manufacturing sector is growing at record speed. Is it on your career radar?
+
+🔵 Yes — actively exploring opportunities
+🟢 Maybe — waiting to learn more
+🟡 Not currently — happy where I am
+🔴 Already working in KSA!
+
+Vote and share your perspective. At Duncan & Ross, we work with Saudi manufacturing employers daily. We're happy to answer any questions in the comments — no obligation.
+
+What would need to change for Saudi Arabia to make sense for you? 👇
+
+📩 careers@duncanross.com
+#ManufacturingPoll #SaudiArabia #Vision2030 #GCCJobs #DuncanRoss`},
+
+{s:"poll",i:"manufacturing",c:"ksa",p:"ig",text:`🏭 MANUFACTURING PROS — YOUR VOTE! 🇸🇦
+
+Would you consider a Saudi Arabia manufacturing role?
+
+🔵 YES — exciting opportunity
+🟢 MAYBE — tell me more
+🟡 UNSURE — family concerns
+🔴 Already there! 🌟
+
+Drop your answer below 👇
+
+DM us for honest, no-obligation advice on Saudi manufacturing careers! 💬
+
+📩 careers@duncanross.com
+
+#ManufacturingPoll #SaudiArabia #Vision2030 #GCCJobs #DuncanRoss`},
+
+{s:"poll",i:"manufacturing",c:"ksa",p:"tw",text:`🏭 Manufacturing pros: Is Saudi Arabia on your radar?
+
+🔵 Actively looking
+🟢 Open to it
+🟡 Not right now
+🔴 Already there!
+
+Drop your vote 👇 🇸🇦
+
+#ManufacturingPoll #SaudiArabia #Vision2030`},
+
+{s:"poll",i:"manufacturing",c:"ksa",p:"fb",text:`🏭 We'd love your thoughts — Manufacturing Professionals!
+
+Saudi Arabia's Vision 2030 is creating hundreds of senior manufacturing leadership roles. But is it on your radar?
+
+If you were offered an Operations Manager role in Saudi Arabia with a 40,000 SAR/month tax-free package + full family benefits, what would be your reaction?
+
+A) I'd seriously consider it — tell me more
+B) I'd need more info about lifestyle and culture first
+C) Family relocation would be the main challenge
+D) I'm already in Saudi Arabia — great place to be! 🌟
+
+Drop your honest answer and let us know what questions you'd have.
+
+Our team places manufacturing professionals in Saudi Arabia regularly. We're happy to answer any question, completely no-obligation. 👇
+
+📩 careers@duncanross.com
+
+#ManufacturingPoll #SaudiArabia #Vision2030 #DuncanRoss`},
+
+// ================================================================
+// RAILWAY — UAE
+// ================================================================
+{s:"job",i:"railway",c:"uae",p:"li",text:`🚆 Exciting Role: Railway Systems Engineer | Dubai, UAE 🇦🇪
+
+Duncan & Ross is recruiting a Railway Systems Engineer for a major infrastructure programme in the UAE.
+
+With Etihad Rail and Dubai Metro expansion both advancing at pace, the UAE's railway sector offers genuinely exceptional career opportunities for the right engineers.
+
+🎯 The Role:
+• Systems engineering across railway signalling, power, or rolling stock domains
+• Requirements definition, system integration and verification
+• Interface management with contractors and regulatory bodies
+• Supporting safety case development (RAMS, HAZOP, SIL)
+• Contributing to technical documentation and design reviews
+
+📋 Requirements:
+→ Degree in Electrical, Electronic, or Systems Engineering
+→ 5+ years in railway systems engineering
+→ Experience with CENELEC EN 50126/50128/50129 standards preferred
+→ Signalling, SCADA, or traction power experience advantageous
+→ Previous GCC project experience a bonus
+
+💰 Package: 30,000 – 42,000 AED/month (tax-free) + housing + flights
+
+UAE rail infrastructure is expanding significantly. This is your chance to be part of it.
+
+📩 careers@duncanross.com
+#RailwayJobs #UAEJobs #RailEngineering #HiringNow #DuncanRoss #GCCJobs #Etihad Rail`},
+
+{s:"job",i:"railway",c:"uae",p:"ig",text:`🚆 RAILWAY SYSTEMS ENGINEER WANTED — UAE 🇦🇪
+
+Dubai Metro expanding. Etihad Rail growing. The UAE rail sector is BOOMING! 🚇
+
+💼 Railway Systems Engineer role
+📍 Dubai, UAE
+💰 30,000 – 42,000 AED/month TAX FREE
+✅ Signalling | SCADA | Traction Power
+🌍 Full visa + housing + flights
+📈 World-class infrastructure projects
+
+5+ years railway systems experience needed.
+
+📩 careers@duncanross.com
+💬 DM us now!
+
+#RailwayJobs #UAE #DubaiMetro #RailEngineering #GCCJobs #HiringNow #DuncanRoss #WorkInUAE`},
+
+{s:"job",i:"railway",c:"uae",p:"tw",text:`🚆 HIRING: Railway Systems Engineer | Dubai 🇦🇪
+
+💰 30–42k AED/month tax-free
+✅ Signalling / SCADA / Traction Power
+📩 careers@duncanross.com
+
+#RailwayJobs #UAE #RailEngineering #HiringNow`},
+
+{s:"job",i:"railway",c:"uae",p:"fb",text:`🚆 Job Opportunity: Railway Systems Engineer — Dubai, UAE
+
+Duncan & Ross is recruiting a Railway Systems Engineer for a major rail infrastructure programme in the UAE.
+
+The UAE's railway sector is expanding significantly — with Etihad Rail and Dubai Metro both advancing major programmes that require highly skilled engineers.
+
+What's on offer:
+✅ 30,000 – 42,000 AED/month (tax-free)
+✅ Full housing and transport allowance
+✅ Annual flights and healthcare
+✅ Work on world-class rail infrastructure
+✅ Dubai — one of the world's best cities to live and work
+
+Who we're looking for:
+• 5+ years railway systems engineering experience
+• Signalling, SCADA, or traction power background
+• CENELEC standards knowledge preferred
+• Engineering degree
+
+Interested? Send your CV to careers@duncanross.com or message us here.
+
+Tag a railway engineer who should see this! 👇
+
+#RailwayJobs #Dubai #UAE #RailEngineering #DuncanRoss`},
+
+{s:"salary",i:"railway",c:"uae",p:"li",text:`🚆 Railway Sector Salary Guide — UAE 2025 🇦🇪
+
+UAE rail infrastructure investment is at record levels — and the salaries for skilled railway engineers and managers reflect that.
+
+📊 MONTHLY SALARIES (AED, TAX-FREE):
+
+Engineering:
+→ Railway Systems Engineer (Mid): 22,000 – 30,000
+→ Senior Systems Engineer: 30,000 – 42,000
+→ Signalling Engineer: 25,000 – 38,000
+→ Traction Power Engineer: 24,000 – 36,000
+→ SCADA / Control Systems: 26,000 – 38,000
+
+Project & Programme:
+→ Project Engineer: 28,000 – 40,000
+→ Project Manager: 38,000 – 52,000
+→ Programme Director: 55,000 – 75,000
+
+Safety & Assurance:
+→ RAMS Engineer: 26,000 – 38,000
+→ Safety Assurance Manager: 35,000 – 48,000
+
+Operations:
+→ Operations Manager (Rail): 35,000 – 50,000
+
+📈 Key Drivers:
+→ Etihad Rail phase expansion creating sustained demand
+→ Dubai Metro extension programmes ongoing
+→ CENELEC standards expertise commands premium
+→ PMP + railway sector experience = top packages
+
+📩 careers@duncanross.com
+#RailwaySalary #UAE #RailEngineering #SalaryGuide #DuncanRoss #GCCJobs`},
+
+{s:"salary",i:"railway",c:"uae",p:"ig",text:`🚆 RAILWAY SALARIES IN UAE 2025 🇦🇪
+
+The sector is booming — and so are the salaries! 👇
+
+💰 What engineers earn (TAX FREE):
+
+🚇 Programme Director: 55–75k AED/month
+📋 Project Manager: 38–52k AED/month
+⚡ Signalling Engineer: 25–38k AED/month
+🔧 SCADA Specialist: 26–38k AED/month
+🛡️ Safety Manager: 35–48k AED/month
+
+World-class projects. Exceptional pay. Amazing lifestyle. 🌆
+
+💬 DM us for active roles!
+📩 careers@duncanross.com
+
+#RailwaySalary #UAEJobs #RailEngineering #GCCJobs #DuncanRoss #SalaryGuide #Dubai`},
+
+{s:"salary",i:"railway",c:"uae",p:"tw",text:`🚆 UAE Railway Salaries 2025 (tax-free 🇦🇪):
+
+Programme Director: 55–75k AED/mo
+Project Manager: 38–52k AED/mo
+Signalling Engineer: 25–38k AED/mo
+
+Etihad Rail + Metro expansion = strong demand 📈
+
+#RailwaySalary #UAEJobs #RailEngineering`},
+
+{s:"salary",i:"railway",c:"uae",p:"fb",text:`🚆 Railway Salary Guide — UAE 2025
+
+The UAE's railway sector is one of the most active in the world right now — and the salaries for qualified professionals reflect the demand.
+
+Our 2025 benchmarks based on Duncan & Ross placements:
+
+📊 Monthly Salaries (AED, Tax-Free):
+• Programme Director: 55,000 – 75,000
+• Project Manager (Rail): 38,000 – 52,000
+• Senior Systems Engineer: 30,000 – 42,000
+• Signalling Engineer: 25,000 – 38,000
+• SCADA / Control Systems: 26,000 – 38,000
+• Safety Assurance Manager: 35,000 – 48,000
+
+These are base salaries. Add housing allowance, annual flights, and healthcare — your total package is substantially higher.
+
+CENELEC standards knowledge and PMP certification consistently command the top of these ranges.
+
+Working in railway engineering and curious about UAE opportunities? Drop a comment or send us a message! 👇
+
+#RailwaySalary #UAE #RailEngineering #DuncanRoss`},
+
+{s:"insight",i:"railway",c:"uae",p:"li",text:`🚆 UAE Railway Sector 2025: A Career Opportunity That's Moving Fast
+
+The UAE's rail infrastructure ambitions are among the most significant in the world right now — and the talent market is one of the most active we've seen.
+
+Here's what Duncan & Ross is seeing in the market:
+
+🚇 Major Active Programmes:
+
+1. Etihad Rail — Phase 2 Completion & Operations
+The UAE's national freight rail network is moving into the operations and maintenance phase, with ongoing construction and systems integration work.
+
+2. Dubai Metro Blue Line
+Dubai's newest metro line is in active development, requiring substantial engineering resource across signalling, civil, MEP, and systems integration.
+
+3. Abu Dhabi Rail Links
+New connections between Abu Dhabi districts are in planning and early delivery phases.
+
+4. High-Speed Rail Studies
+Serious feasibility work is underway for GCC-wide high-speed rail connections — with UAE as a key hub.
+
+🔧 Skills in Highest Demand:
+→ Signalling engineers (ETCS / CBTC experience particularly valued)
+→ Systems integration engineers
+→ RAMS / Safety assurance professionals
+→ Railway project managers (PMO / NEC contract experience)
+→ Operations and maintenance specialists
+
+📩 careers@duncanross.com
+#Railway #UAE #RailEngineering #Etihad Rail #DubaiMetro #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"railway",c:"uae",p:"ig",text:`🚆 UAE RAILWAY IS ON THE MOVE 🇦🇪
+
+Here's what's happening in 2025 👇
+
+🚂 Etihad Rail — Phase 2 in delivery
+🚇 Dubai Metro Blue Line active development
+🏙️ Abu Dhabi rail links in build phase
+⚡ High-speed rail studies underway
+🔧 Signalling + RAMS engineers most wanted
+
+UAE rail = world-class projects + exceptional careers 🌍
+
+Are you a railway engineer? DM us! 💬
+📩 careers@duncanross.com
+
+#Railway #UAE #RailEngineering #EtihadRail #DubaiMetro #GCCJobs #DuncanRoss #RailwayJobs`},
+
+{s:"insight",i:"railway",c:"uae",p:"tw",text:`🚆 UAE railway 2025:
+
+Etihad Rail Phase 2. Dubai Metro Blue Line. Abu Dhabi links.
+
+Signalling + RAMS engineers urgently needed. 🇦🇪
+
+#Railway #UAEJobs #RailEngineering #GCCJobs`},
+
+{s:"insight",i:"railway",c:"uae",p:"fb",text:`🚆 UAE Railway Market Update — 2025
+
+The UAE's railway sector is one of the most active infrastructure programmes in the region — and at Duncan & Ross, we're placing rail engineers at a faster rate than ever before.
+
+What's happening right now:
+
+🚂 Etihad Rail Phase 2: The UAE's national freight network is moving into operations, with continued delivery and systems work ongoing.
+
+🚇 Dubai Metro Blue Line: Active development of Dubai's newest line is driving strong demand for signalling, systems, civil, and project management professionals.
+
+🏙️ Abu Dhabi Rail: New intra-city connections are moving from design into delivery.
+
+⚡ High-Speed Studies: Serious feasibility work for GCC-wide high-speed connections is creating planning and engineering roles.
+
+For railway engineers — particularly those with signalling, RAMS, or systems integration experience — the UAE is offering some of the strongest packages in the global rail market.
+
+Curious about what's available? Message us or email careers@duncanross.com 👇
+
+#Railway #UAE #RailEngineering #GCCJobs #DuncanRoss`},
+
+{s:"tip",i:"railway",c:"uae",p:"li",text:`🚆 5 Career Tips for Railway Engineers Moving to the UAE
+
+UAE rail programmes are world-class and the opportunities are real. Here's how to maximise yours.
+
+1️⃣ Know Which Programme You're Targeting
+UAE rail has distinct programmes: Etihad Rail (freight, national), Dubai Metro (urban transit), and Abu Dhabi projects. Each has different technical requirements and employer cultures. Know which suits you before applying.
+
+2️⃣ CENELEC Standards Are Non-Negotiable
+EN 50126, 50128, and 50129 are the baseline expectation for systems and safety engineers. If you don't have formal CENELEC experience, it's worth investing in training before applying.
+
+3️⃣ Signalling Engineers: Know Your Technology Stack
+ETCS Level 2 and CBTC are the dominant signalling technologies in UAE. Clearly articulate your specific technology experience in your CV — don't be generic.
+
+4️⃣ Project Managers: NEC Contract Experience Matters
+Many UAE rail programmes use NEC contract frameworks. If you have NEC project experience, make it highly visible on your CV.
+
+5️⃣ Demonstrate Programme-Scale Thinking
+UAE rail employers want engineers who understand how their discipline contributes to whole-programme delivery. Talk at system and programme level in interviews — not just task level.
+
+Any questions? Comment below 👇
+
+📩 careers@duncanross.com
+#RailwayCareers #UAE #CareerAdvice #DuncanRoss #RailEngineering #GCCJobs`},
+
+{s:"tip",i:"railway",c:"uae",p:"ig",text:`🚆 RAILWAY CAREER TIPS FOR UAE 🇦🇪
+
+Want to land a rail engineering role in Dubai? 👇
+
+✅ Know your target programme — Etihad vs Metro vs AD
+✅ CENELEC standards — EN 50126/50128/50129 essential
+✅ Signalling engineers: know ETCS + CBTC cold
+✅ Project managers: NEC contract experience = gold
+✅ Think at programme level in interviews
+
+UAE rail is world-class. Prepare accordingly! 💪
+
+💬 DM us for CV tips and live roles!
+📩 careers@duncanross.com
+
+#RailwayCareers #UAE #CareerTips #DuncanRoss #RailEngineering #GCCJobs #DubaiMetro`},
+
+{s:"tip",i:"railway",c:"uae",p:"tw",text:`🚆 UAE railway career tip:
+
+Know the difference between Etihad Rail, Dubai Metro, and Abu Dhabi projects before your interview.
+
+Each programme has a different culture and requirements. Preparation shows. 🎯
+
+#RailwayCareers #UAE #CareerAdvice`},
+
+{s:"tip",i:"railway",c:"uae",p:"fb",text:`🚆 Career Advice: Railway Engineers Moving to UAE
+
+The UAE's rail sector is delivering some of the most technically advanced programmes in the world — and the opportunities for experienced engineers are exceptional.
+
+Here's our honest advice from years of placing rail professionals in the UAE:
+
+🔑 5 Key Tips from Duncan & Ross:
+
+1. Know which programme suits you — Etihad Rail (freight/national), Dubai Metro (urban transit), and Abu Dhabi projects each have distinct requirements. Research before applying.
+
+2. CENELEC is the baseline — EN 50126, 50128, and 50129 are expected knowledge for systems and safety engineers. Make your CENELEC experience explicit on your CV.
+
+3. Signalling engineers: specify your technology — ETCS Level 2 and CBTC dominate UAE. Be specific about what you've worked on — don't be generic.
+
+4. NEC contract experience is valued — Many UAE programmes use NEC frameworks. If you have it, make it visible.
+
+5. Interview at programme level — UAE employers want engineers who think beyond their immediate task. Demonstrate whole-programme awareness.
+
+Questions about UAE railway careers? Drop them in the comments! 👇
+
+#RailwayCareers #UAE #CareerAdvice #DuncanRoss`},
+
+{s:"poll",i:"railway",c:"uae",p:"li",text:`🚆 Question for Railway Engineers:
+
+The UAE's rail sector is expanding significantly. Is it on your career radar?
+
+🔵 Yes — actively looking at UAE opportunities
+🟢 Interested — want to learn more
+🟡 Maybe in the future
+🔴 Already working in UAE rail!
+
+Vote and tell us what you're working on. At Duncan & Ross, we're regularly placing rail engineers in UAE programmes — happy to answer questions in the comments.
+
+What's most important to you in a UAE rail role? 👇
+
+📩 careers@duncanross.com
+#RailwayPoll #UAE #RailEngineering #DuncanRoss #GCCJobs`},
+
+{s:"poll",i:"railway",c:"uae",p:"ig",text:`🚆 RAILWAY ENGINEERS — YOUR VOTE! 🇦🇪
+
+Would you consider a UAE rail project role?
+
+🔵 YES — Etihad Rail / Dubai Metro sounds amazing!
+🟢 MAYBE — need to know more
+🟡 UNSURE — family considerations
+🔴 Already there! 🌟
+
+Drop your answer below 👇
+
+DM us for honest advice and live rail roles in UAE! 💬
+📩 careers@duncanross.com
+
+#RailwayPoll #UAE #RailEngineering #DuncanRoss #GCCJobs #DubaiMetro`},
+
+{s:"poll",i:"railway",c:"uae",p:"tw",text:`🚆 Railway engineers: Is the UAE on your radar?
+
+🔵 Actively exploring
+🟢 Open to it
+🟡 Not yet
+🔴 Already there!
+
+Drop your vote 👇 🇦🇪
+
+#RailwayPoll #UAE #RailEngineering`},
+
+{s:"poll",i:"railway",c:"uae",p:"fb",text:`🚆 Question for the Railway Engineering Community!
+
+UAE rail is expanding fast — Etihad Rail, Dubai Metro Blue Line, Abu Dhabi connections. The programmes are world-class and the packages are excellent.
+
+Is the UAE railway sector on your radar?
+
+A) Yes — I'm actively exploring opportunities there
+B) Interested, but I'd need more information first
+C) Family relocation would be the main challenge
+D) Already working in UAE rail — love it here! 🌟
+
+Drop your answer below and feel free to ask any questions about UAE rail careers.
+
+Duncan & Ross places railway engineers in the UAE regularly. We're happy to give honest, no-obligation advice. 👇
+
+📩 careers@duncanross.com
+
+#RailwayPoll #UAE #RailEngineering #DuncanRoss`},
+
+// ================================================================
+// OIL & GAS — UAE
+// ================================================================
+{s:"job",i:"oilgas",c:"uae",p:"li",text:`⛽ Senior Reservoir Engineer | Abu Dhabi, UAE 🇦🇪
+
+Duncan & Ross is partnering with a leading national energy company in Abu Dhabi to find an exceptional Senior Reservoir Engineer.
+
+ADNOC's ambitious production expansion targets are creating outstanding opportunities for experienced reservoir professionals.
+
+🎯 The Role:
+• Reservoir characterisation and simulation studies
+• Production optimisation and well performance analysis
+• Drive enhanced recovery planning and implementation
+• Integrated reservoir management with multidisciplinary teams
+• Contribute to long-term field development planning
+
+📋 Requirements:
+→ Degree in Petroleum Engineering or related field
+→ 8+ years reservoir engineering experience
+→ Proficiency in Petrel, Eclipse, or equivalent simulation tools
+→ Strong understanding of carbonate reservoirs preferred
+→ Previous ADNOC or GCC experience advantageous
+
+💰 Package: 40,000 – 55,000 AED/month (tax-free) + housing + full benefits
+
+Abu Dhabi's energy sector is producing at record levels. This is an outstanding opportunity.
+
+📩 careers@duncanross.com
+📱 WhatsApp us for a confidential chat
+
+#OilAndGas #UAEJobs #ReservoirEngineering #ADNOC #HiringNow #DuncanRoss #GCCJobs #PetroleumEngineering`},
+
+{s:"job",i:"oilgas",c:"uae",p:"ig",text:`⛽ RESERVOIR ENGINEER WANTED — ABU DHABI 🇦🇪
+
+ADNOC is expanding production. We need the engineers to make it happen! 🚀
+
+💼 Senior Reservoir Engineer
+📍 Abu Dhabi, UAE
+💰 40,000 – 55,000 AED/month TAX FREE
+✅ Petrel / Eclipse simulation experience
+🌍 Full visa + housing + benefits
+🏙️ Abu Dhabi — incredible lifestyle
+
+8+ years experience required.
+
+📩 careers@duncanross.com
+💬 DM us now!
+
+#OilGasJobs #UAEJobs #ReservoirEngineering #ADNOC #HiringNow #DuncanRoss #GCCJobs #PetroleumEngineer`},
+
+{s:"job",i:"oilgas",c:"uae",p:"tw",text:`⛽ HIRING: Senior Reservoir Engineer | Abu Dhabi 🇦🇪
+
+💰 40–55k AED/month tax-free
+✅ Petrel/Eclipse + carbonate experience
+📩 careers@duncanross.com
+
+#OilGasJobs #UAEJobs #ReservoirEngineering #ADNOC`},
+
+{s:"job",i:"oilgas",c:"uae",p:"fb",text:`⛽ Job Opportunity: Senior Reservoir Engineer — Abu Dhabi, UAE
+
+Duncan & Ross is recruiting a Senior Reservoir Engineer for a prestigious national energy company in Abu Dhabi.
+
+ADNOC's production expansion programme is one of the most significant in the global energy sector — and this role places you at the technical heart of it.
+
+What's on offer:
+✅ 40,000 – 55,000 AED/month (completely tax-free)
+✅ Full housing and transport allowance
+✅ Healthcare, education, and annual flights
+✅ Work on Abu Dhabi's world-scale reservoirs
+✅ Clear progression to Principal/Lead level
+
+Who we're looking for:
+• 8+ years reservoir engineering experience
+• Petrel, Eclipse, or similar simulation tools
+• Carbonate reservoir experience preferred
+• Petroleum Engineering degree
+
+Interested? Send your CV to careers@duncanross.com or message us here.
+
+Tag a petroleum engineer who should see this! 👇
+
+#OilGasJobs #AbuDhabi #UAE #ReservoirEngineering #DuncanRoss`},
+
+{s:"salary",i:"oilgas",c:"uae",p:"li",text:`⛽ Oil & Gas Salary Guide — UAE (Abu Dhabi) 2025 🇦🇪
+
+ADNOC's production expansion and Abu Dhabi's energy ambitions are keeping oil & gas salaries at the top of the global range. Here's the 2025 picture.
+
+📊 MONTHLY SALARIES (AED, TAX-FREE):
+
+Reservoir & Subsurface:
+→ Reservoir Engineer (Mid): 28,000 – 38,000
+→ Senior Reservoir Engineer: 40,000 – 55,000
+→ Subsurface Manager: 55,000 – 75,000
+
+Drilling:
+→ Drilling Engineer: 30,000 – 44,000
+→ Senior Drilling Engineer: 42,000 – 58,000
+→ Drilling Manager: 58,000 – 80,000
+
+Production & Operations:
+→ Production Engineer: 26,000 – 38,000
+→ Facilities Engineer: 28,000 – 40,000
+→ Operations Superintendent: 45,000 – 62,000
+
+Projects:
+→ Project Engineer: 30,000 – 42,000
+→ Project Manager: 45,000 – 62,000
+→ Project Director: 65,000 – 90,000
+
+📈 Key Trends:
+→ ADNOC expansion driving sustained demand
+→ Carbon capture / CCS skills seeing emerging premium
+→ Digital oilfield / data analytics increasingly valued
+→ Carbonate reservoir specialists consistently highest earners
+
+📩 careers@duncanross.com
+#OilGasSalary #UAEJobs #ADNOC #SalaryGuide #DuncanRoss #GCCJobs`},
+
+{s:"salary",i:"oilgas",c:"uae",p:"ig",text:`⛽ OIL & GAS SALARIES IN UAE 2025 🇦🇪
+
+ADNOC is expanding. Salaries are at record highs! 👇
+
+💰 What you could earn (ALL TAX FREE):
+
+🏗️ Project Director: 65–90k AED/month
+⛏️ Drilling Manager: 58–80k AED/month
+🌊 Subsurface Manager: 55–75k AED/month
+📊 Sr Reservoir Eng: 40–55k AED/month
+⚙️ Sr Drilling Eng: 42–58k AED/month
+
+PLUS housing + education + flights! ✈️
+
+Abu Dhabi energy careers = world-class. 🌍
+
+💬 DM us for a free salary benchmarking chat!
+📩 careers@duncanross.com
+
+#OilGasSalary #UAEJobs #ADNOC #SalaryGuide #DuncanRoss #GCCJobs #PetroleumEngineer`},
+
+{s:"salary",i:"oilgas",c:"uae",p:"tw",text:`⛽ Abu Dhabi Oil & Gas Salaries 2025 (tax-free 🇦🇪):
+
+Project Director: 65–90k AED/mo
+Drilling Manager: 58–80k AED/mo
+Sr Reservoir Eng: 40–55k AED/mo
+
+ADNOC expansion keeping demand strong 📈
+
+#OilGasSalary #UAEJobs #ADNOC`},
+
+{s:"salary",i:"oilgas",c:"uae",p:"fb",text:`⛽ Oil & Gas Salary Guide — UAE 2025
+
+Abu Dhabi remains one of the world's most competitive destinations for oil and gas professionals — and ADNOC's ongoing expansion is keeping demand and salaries high.
+
+Based on our 2025 placements at Duncan & Ross:
+
+📊 Monthly Salaries (AED, Tax-Free):
+• Senior Reservoir Engineer: 40,000 – 55,000
+• Senior Drilling Engineer: 42,000 – 58,000
+• Drilling Manager: 58,000 – 80,000
+• Project Manager: 45,000 – 62,000
+• Project Director: 65,000 – 90,000
+• Operations Superintendent: 45,000 – 62,000
+
+These are base salaries. Add housing, education allowance, healthcare, annual flights, and end-of-service benefits — and total compensation is substantially higher.
+
+Carbonate reservoir experience and carbon capture skills are consistently commanding the top of these ranges.
+
+Are you in oil and gas and curious about Abu Dhabi? Drop a comment or send us a message! 👇
+
+#OilGasSalary #UAE #ADNOC #GCCJobs #DuncanRoss`},
+
+{s:"insight",i:"oilgas",c:"uae",p:"li",text:`⛽ Abu Dhabi's Oil & Gas Sector: Why 2025 Is a Pivotal Year
+
+Abu Dhabi — through ADNOC — is executing one of the most ambitious oil and gas expansion programmes in the world. Here's what it means for talent.
+
+🔍 What's Driving the Market:
+
+1. ADNOC's 5 Million Barrel Target
+ADNOC is targeting 5 million barrels per day production by 2027. Achieving this requires a significant increase in technical and project workforce.
+
+2. Unconventional Resources
+ADNOC's push into tight gas development is creating demand for unconventional reservoir specialists — a relatively new discipline in the UAE.
+
+3. Carbon Capture & Storage (CCS)
+Abu Dhabi has committed to significant CCS investment. Al Reyadah (the world's first industrial CCS facility) is expanding, creating specialist roles.
+
+4. Digital Oilfield
+ADNOC's digital transformation initiative is creating demand for reservoir engineers with data analytics and digital oilfield skills.
+
+5. International JV Activity
+ADNOC's portfolio of international partnerships continues to grow — creating roles at all levels for professionals who can navigate complex JV environments.
+
+💼 Talent Picture:
+Experienced reservoir, drilling, and project professionals from the UK, Australia, USA, and Asia are all actively being recruited. Packages are genuinely world-class.
+
+📩 careers@duncanross.com
+#ADNOC #OilAndGas #AbuDhabi #UAE #PetroleumEngineering #DuncanRoss #GCCJobs`},
+
+{s:"insight",i:"oilgas",c:"uae",p:"ig",text:`⛽ ABU DHABI OIL & GAS IN 2025 🇦🇪
+
+Here's what's happening at ADNOC right now 👇
+
+🛢️ 5 million barrels/day target by 2027
+⛏️ Unconventional / tight gas push
+♻️ Carbon capture (CCS) expanding fast
+💻 Digital oilfield transformation underway
+🤝 International JV pipeline growing
+
+World-class projects. Record salaries. Abu Dhabi lifestyle. 🌟
+
+Are you a petroleum engineer ready for a move? 🤔
+
+💬 DM us for active roles!
+📩 careers@duncanross.com
+
+#ADNOC #OilGasJobs #AbuDhabi #UAE #PetroleumEngineer #GCCJobs #DuncanRoss #EnergyJobs`},
+
+{s:"insight",i:"oilgas",c:"uae",p:"tw",text:`⛽ Abu Dhabi oil & gas 2025:
+
+ADNOC targeting 5Mbbl/day. Tight gas push. CCS expansion. Digital oilfield.
+
+Strong demand for reservoir + project professionals. 🇦🇪
+
+#ADNOC #OilGasJobs #UAEJobs #GCCJobs`},
+
+{s:"insight",i:"oilgas",c:"uae",p:"fb",text:`⛽ Abu Dhabi Oil & Gas Market Update — 2025
+
+ADNOC is executing one of the most ambitious energy expansion programmes in the world — and the impact on the talent market is significant.
+
+What we're seeing at Duncan & Ross:
+
+🛢️ 5 Million Barrel Target: ADNOC's target of 5 million barrels per day by 2027 requires a substantial increase in technical workforce at all levels.
+
+⛏️ Unconventional Resources: ADNOC's push into tight gas development is creating demand for specialists in unconventional reservoir engineering.
+
+♻️ Carbon Capture: Abu Dhabi's commitment to CCS is creating specialist roles at Al Reyadah and new facilities being developed.
+
+💻 Digital Transformation: ADNOC's digital oilfield initiative is creating demand for reservoir engineers who combine traditional skills with data analytics.
+
+For experienced petroleum engineers, project managers, and subsurface professionals — Abu Dhabi is offering some of the strongest packages in the global energy industry.
+
+Curious about what's available? Message us or email careers@duncanross.com 👇
+
+#ADNOC #OilGas #AbuDhabi #UAE #GCCJobs #DuncanRoss`},
+
+{s:"tip",i:"oilgas",c:"uae",p:"li",text:`⛽ 5 Career Tips for Oil & Gas Professionals Moving to Abu Dhabi
+
+ADNOC is one of the world's great energy companies — and working there is genuinely career-defining. Here's how to maximise your chances of success.
+
+1️⃣ Understand the ADNOC Structure
+ADNOC is a group of companies — ADNOC Onshore, ADNOC Offshore, ADNOC Drilling, ADNOC Gas, and more. Each has a distinct culture and technical focus. Know which entity you're targeting and why.
+
+2️⃣ Carbonate Reservoir Knowledge Is Highly Valued
+The UAE's principal reservoirs are carbonates. If you've worked predominantly in sandstone or unconventional plays, investing time in understanding carbonate production will strengthen your candidacy significantly.
+
+3️⃣ Digital Skills Are Increasingly Non-Negotiable
+ADNOC's digital oilfield programme is advancing quickly. Petrel, Eclipse, and Landmark are the baseline — but data analytics and Python skills are increasingly valued at senior level.
+
+4️⃣ The Package Negotiation Is Different Here
+ADNOC packages are structured differently to Western energy companies. Understand the distinction between base salary, housing, education, and end-of-service components before negotiating.
+
+5️⃣ Relationship-Building Is Essential
+ADNOC culture is relationship-driven. The professionals who thrive are those who invest in genuine connections with colleagues — not just technical delivery.
+
+Any questions about working at ADNOC? Comment below 👇
+
+📩 careers@duncanross.com
+#OilGasCareers #AbuDhabi #ADNOC #CareerAdvice #DuncanRoss #GCCJobs`},
+
+{s:"tip",i:"oilgas",c:"uae",p:"ig",text:`⛽ CAREER TIPS: OIL & GAS IN ABU DHABI 🇦🇪
+
+Want to work at ADNOC or Abu Dhabi energy companies? 👇
+
+✅ Know which ADNOC entity suits your skills
+✅ Carbonate reservoir knowledge = strong advantage
+✅ Digital oilfield + Python skills increasingly valued
+✅ Understand ADNOC's unique package structure
+✅ Invest in relationships — culture is key here 🤝
+
+Abu Dhabi energy careers = world-class. Are you ready? 💪
+
+💬 DM us for CV review + active roles!
+📩 careers@duncanross.com
+
+#OilGasCareers #ADNOC #AbuDhabi #CareerTips #DuncanRoss #GCCJobs #PetroleumEngineer`},
+
+{s:"tip",i:"oilgas",c:"uae",p:"tw",text:`⛽ Abu Dhabi oil & gas career tip:
+
+Carbonate reservoir knowledge isn't nice-to-have — it's expected.
+
+UAE's reservoirs are predominantly carbonate. Study up before your interviews. 🎯
+
+#OilGasCareers #ADNOC #AbuDhabi #CareerAdvice`},
+
+{s:"tip",i:"oilgas",c:"uae",p:"fb",text:`⛽ Career Advice: Oil & Gas Professionals Moving to Abu Dhabi
+
+Abu Dhabi's energy sector — led by ADNOC — offers some of the most rewarding oil and gas careers in the world. But success here requires preparation.
+
+Here's our honest advice from years of placing petroleum professionals in Abu Dhabi:
+
+🔑 5 Key Tips:
+
+1. Know the ADNOC group — ADNOC has multiple subsidiaries, each with a different focus. Research which entity matches your background: Onshore, Offshore, Drilling, Gas, or corporate functions.
+
+2. Carbonate experience matters — The UAE's major reservoirs are carbonates. Understanding carbonate production mechanisms will differentiate you significantly.
+
+3. Digital skills are growing in importance — ADNOC's digital transformation is real and advancing quickly. Data analytics alongside traditional reservoir skills is a strong combination.
+
+4. Understand the package structure — ADNOC compensation is structured differently to Western companies. Know what you're looking at before negotiating.
+
+5. Build genuine relationships — ADNOC culture rewards relationship builders. The most successful professionals invest in people, not just their technical discipline.
+
+Questions about Abu Dhabi oil and gas careers? Drop them in the comments and we'll answer! 👇
+
+#OilGasCareers #AbuDhabi #ADNOC #CareerAdvice #DuncanRoss`},
+
+{s:"poll",i:"oilgas",c:"uae",p:"li",text:`⛽ Question for Oil & Gas Professionals:
+
+ADNOC is targeting 5 million barrels per day by 2027. Abu Dhabi's energy sector has never been more active.
+
+Is it on your career radar?
+
+🔵 Yes — actively exploring Abu Dhabi opportunities
+🟢 Interested — want to learn more first
+🟡 Maybe in the next 2-3 years
+🔴 Already working in Abu Dhabi energy!
+
+Vote and share your thoughts. The Duncan & Ross energy team is active in this market daily — happy to answer any questions below.
+
+What would make Abu Dhabi the right move for you? 👇
+
+📩 careers@duncanross.com
+#OilGasPoll #AbuDhabi #ADNOC #DuncanRoss #GCCJobs`},
+
+{s:"poll",i:"oilgas",c:"uae",p:"ig",text:`⛽ OIL & GAS PROS — YOUR VOTE! 🇦🇪
+
+ADNOC is expanding fast. Abu Dhabi energy roles are exceptional.
+
+Is Abu Dhabi on your radar?
+
+🔵 YES — ready to make the move!
+🟢 MAYBE — need more info
+🟡 UNSURE — family considerations
+🔴 Already there! 🌟
+
+Drop your answer below 👇
+
+DM us for honest advice on ADNOC and Abu Dhabi energy careers! 💬
+📩 careers@duncanross.com
+
+#OilGasPoll #AbuDhabi #ADNOC #DuncanRoss #GCCJobs #PetroleumEngineer`},
+
+{s:"poll",i:"oilgas",c:"uae",p:"tw",text:`⛽ O&G pros: Is Abu Dhabi on your radar?
+
+🔵 Actively looking
+🟢 Open to it
+🟡 Not right now
+🔴 Already there!
+
+Drop your vote 👇 🇦🇪
+
+#OilGasPoll #AbuDhabi #ADNOC #GCCJobs`},
+
+{s:"poll",i:"oilgas",c:"uae",p:"fb",text:`⛽ Question for Oil & Gas Professionals!
+
+Abu Dhabi's ADNOC is one of the most active hirers in the global energy industry right now — with exceptional packages and genuinely world-class technical work.
+
+If you were offered a Senior Reservoir Engineer role in Abu Dhabi with a 45,000 AED/month tax-free package + full family benefits, what would hold you back?
+
+A) Nothing — I'd be on the next plane! ✈️
+B) I'd need to research Abu Dhabi lifestyle first
+C) Family relocation would be the main challenge
+D) I'm already working in Abu Dhabi energy!
+
+Drop your honest answer below. Our team places petroleum engineers in Abu Dhabi regularly. We're happy to answer any questions — completely no-obligation. 👇
+
+📩 careers@duncanross.com
+
+#OilGasPoll #AbuDhabi #ADNOC #DuncanRoss`},
+
+];// END POSTS
+
+// ================================================================
+// RENDER ENGINE
+// ================================================================
+const IND_ORDER=["tech","telecom","defence","manufacturing","railway","oilgas"];
+const TYPE_ORDER=["job","salary","insight","tip","poll"];
+const COUNTRY_ORDER=["uae","ksa"];
+
+function getSections(){
+  const secs=[];
+  COUNTRY_ORDER.forEach(c=>{
+    IND_ORDER.forEach(i=>{
+      TYPE_ORDER.forEach(t=>{
+        const posts=POSTS.filter(p=>p.c===c&&p.i===i&&p.s===t);
+        if(posts.length) secs.push({c,i,t,posts});
+      });
+    });
+  });
+  return secs;
+}
+
+function render(){
+  const main=document.getElementById('main');
+  main.innerHTML='';
+  const sections=getSections();
+  let anyVisible=false;
+
+  sections.forEach((sec,si)=>{
+    const visiblePosts=sec.posts.filter(p=>matchFilter(p));
+    if(!visiblePosts.length) return;
+    anyVisible=true;
+
+    const div=document.createElement('div');
+    div.className='section-group';
+    div.innerHTML=`
+      <div class="section-title">
+        ${IND_ICONS[sec.i]} <span>${IND_LABELS[sec.i]}</span> — ${TYPE_ICONS[sec.t]} ${TYPE_LABELS[sec.t]}
+        <span class="sbadge">${COUNTRY_FLAGS[sec.c]} ${COUNTRY_LABELS[sec.c]}</span>
+      </div>
+      <div class="cards-grid" id="grid-${sec.c}-${sec.i}-${sec.t}"></div>
+    `;
+    main.appendChild(div);
+
+    const grid=document.getElementById(`grid-${sec.c}-${sec.i}-${sec.t}`);
+    visiblePosts.forEach((post,pi)=>{
+      const pc=PC[post.p];
+      const charCount=post.text.length;
+      const over=pc.max&&charCount>pc.max;
+      const cid=`cb-${sec.c}-${sec.i}-${sec.t}-${post.p}`;
+      const card=document.createElement('div');
+      card.className='post-card';
+      card.style.animationDelay=(si*.03+pi*.04)+'s';
+      card.dataset.p=post.p; card.dataset.t=post.s; card.dataset.i=post.i; card.dataset.c=post.c;
+      card.dataset.text=post.text.toLowerCase();
+      card.innerHTML=`
+        <div class="card-top">
+          <div class="ptag ${pc.cls}">${pc.icon} ${pc.name}</div>
+          <div class="meta">
+            <span class="mtag">${COUNTRY_FLAGS[sec.c]} ${COUNTRY_LABELS[sec.c].split(' ')[0]}</span>
+          </div>
+        </div>
+        <div class="card-body" id="${cid}">${esc(post.text)}</div>
+        <div class="char-row">
+          <span class="ccount${over?' over':''}">${charCount}${pc.max?' / '+pc.max:''} chars</span>
+        </div>
+        <div class="card-footer">
+          <button class="act-btn" onclick="copyCard(this,'${cid}')">📋 Copy</button>
+          <button class="act-btn" onclick="toggleExpand('${cid}',this)">👁 Expand</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  if(!anyVisible){
+    main.innerHTML='<div class="no-results">No posts match your current filters. Try adjusting the filters above.</div>';
+  }
+}
+
+function matchFilter(post){
+  const pOk=activeF.p==='all'||activeF.p===post.p;
+  const tOk=activeF.t==='all'||activeF.t===post.s;
+  const iOk=activeF.i==='all'||activeF.i===post.i;
+  const cOk=activeF.c==='all'||activeF.c===post.c;
+  const qOk=!searchQ||post.text.toLowerCase().includes(searchQ);
+  return pOk&&tOk&&iOk&&cOk&&qOk;
+}
+
+function filt(btn){
+  const f=btn.dataset.f,v=btn.dataset.v;
+  activeF[f]=v;
+  document.querySelectorAll(`.fbtn[data-f="${f}"]`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+function search(q){
+  searchQ=q.toLowerCase().trim();
+  render();
+}
+
+function copyCard(btn,id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    btn.textContent='✅ Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2000);
+  });
+}
+
+function toggleExpand(id,btn){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('expanded');
+  btn.textContent=el.classList.contains('expanded')?'🔼 Collapse':'👁 Expand';
+}
+
+function esc(t){return(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+render();
+</script>
+</body>
+</html>
